@@ -47,3 +47,13 @@ specializes the native workspace without redefining host execution.
    host. Reading and notification outcomes follow shared
    [attention](../../../contracts/attention.v1.md), not a window-local unread authority.
    **Broken:** closing a window unexpectedly stops accepted work.
+
+7. **WX7 — One integrated header.** The shared web workspace fills the native
+   window with one themed header, one navigation set and a compact computer menu.
+   Native close, minimize, maximize, resize, dragging and platform window behavior
+   remain usable. Menus and keyboard commands retain secondary actions and
+   computer switching when a page is unavailable. Narrow windows, zoom and
+   fullscreen preserve accessible controls without covering content.
+   The native adapter exposes only bounded window presentation and opening the
+   native computer menu; it grants no service, credential or computer-control access.
+   **Broken:** a native toolbar repeats the web navigation or a caption hides a control.

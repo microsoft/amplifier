@@ -22,6 +22,8 @@ Tempo, settings, notifications and launchers.
    forgetting removes its saved access without deleting remote work or stopping
    its service. Unsent input and uncertain delivery receive a recoverable outcome.
    A problem with one connection does not disable healthy ones.
+   Inspecting or managing a registration does not change the default computer;
+   that is an explicit choice. Switching one window does not change that default.
 5. **CN5 — Synchronize only by choice.** Sharing a list across experiences does
    not imply cross-device synchronization, credential copying or remote enrollment.
    Such capabilities need their own explicit contract.
