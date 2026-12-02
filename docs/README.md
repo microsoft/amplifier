@@ -12,6 +12,10 @@ audience: all
 
 ## Documentation by Audience
 
+The [Amplifier product vision and contracts](product/README.md) govern the native
+app, workspace, Tempo, shared connections and consumer delivery. Current downloads
+and setup are in the [installation guide](https://github.com/microsoft/amplifier-unified/blob/main/docs/INSTALL.md).
+
 ### 🚀 New Users - Start Here
 
 **Get up and running quickly:**

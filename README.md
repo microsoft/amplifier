@@ -18,10 +18,20 @@ Amplifier brings AI assistance to your command line with a modular, extensible a
 
 ---
 
-## Quick Start - Zero to Working in 90 Seconds
+## Get Amplifier
+
+For the app experience, [download the installer for Mac, Windows 11 or Ubuntu](https://github.com/microsoft/amplifier-unified/blob/main/docs/INSTALL.md).
+Current installers open Amplifier in your browser. The integrated native apps
+are in development; see the [product direction](docs/product/README.md).
+
+Prefer a terminal? Follow the CLI steps below, or use the
+[shell/headless service](https://github.com/microsoft/amplifier-unified/blob/main/docs/DEPLOYMENT.md#script-installation)
+with browser access.
+
+## CLI quick start
 
 > [!IMPORTANT]
-> Amplifier is currently developed and tested on macOS, Linux, and Windows Subsystem for Linux (WSL). Native Windows shells have known issues—use WSL unless you're actively contributing Windows fixes.
+> These CLI instructions are for macOS, Linux and Windows Subsystem for Linux (WSL). For native Windows, use the installer linked above.
 
 ### Step 1: Install UV (30 seconds)
 

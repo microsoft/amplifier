@@ -1,0 +1,43 @@
+# Amplifier download and delivery contract
+
+Approved product direction; implementation is being qualified. Parent: [product vision](../VISION.md). Applies to the consumer
+website, installers, native app and installed service.
+
+## Promises
+
+1. **DL1 — Offer a simple front door.** The GitHub Pages site for
+   `microsoft/amplifier` leads with a Recommended native download suitable for
+   the visitor's platform and an obvious Other downloads choice. Shell/headless
+   installation sits below the primary journey and has a direct accessible link.
+   The site works without GitHub sign-in or GitHub API access.
+2. **DL2 — Be honest about compatibility.** Detection is a convenience. If the
+   browser cannot determine the target reliably, offer a universal installer or
+   a short explicit choice. The installer verifies actual compatibility before
+   changing the device. Unsupported devices retain useful download guidance.
+3. **DL3 — Publish one product.** Consumer downloads and branding belong to
+   Amplifier. Platform repositories produce signed or clearly identified unsigned
+   original artifacts; the main repository publishes the exact selected installers.
+   One release owner supplies the catalog and any generated website projection.
+   Never replace published artifact bytes or rely on GitHub's latest marker.
+4. **DL4 — Separate promotion from rebuilding.** Experimental, Preview and
+   Recommended select released components. Promotion changes catalog selection;
+   unchanged installers need no rebuild. Recommended is the consumer default;
+   missing availability never silently selects another channel. Setup resolves
+   the selected channel into one plan per operation. Repair preserves the existing
+   channel. Each layer retains one update owner, with one understandable experience;
+   remote computers retain their own preferences.
+5. **DL5 — Finish with a usable application.** Native installation creates the
+   ordinary application entry and offers launch. OS pinning or trust consent uses
+   supported user interactions. Shell/headless remains independently usable with
+   browser/PWA access. Required OS consent is clear and handled early.
+6. **DL6 — Preserve and recover.** Install-over and repair preserve chats, identity,
+   access and preferences. Recovery is reachable from an update failure and
+   independently of the broken app. Verify downloads before execution. Keep required
+   downloads prominent and build evidence outside the ordinary consumer asset list.
+
+## How to recognize a failure
+
+Test a detected desktop, an ambiguous browser and an unsupported device, including
+without JavaScript. Install, launch, promote unchanged installers, update and repair.
+Wrong downloads, compulsory GitHub login, duplicated update owners, lost chats or
+an installation with no obvious way to open it violate this agreement.
