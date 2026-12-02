@@ -35,8 +35,8 @@ def read_meta_description(agent: str) -> str:
     raise AssertionError("quoted meta.description is required in frontmatter")
 
 
-def test_readme() -> None:
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+def test_legacy_cli_guide() -> None:
+    readme = (REPO_ROOT / "docs" / "LEGACY-CLI.md").read_text(encoding="utf-8")
     capability_start = readme.index(
         "### Step 4: Add a capability behavior (optional)"
     )
@@ -108,7 +108,7 @@ def test_expert_behavior_uses_thin_awareness_context() -> None:
 
 def main() -> int:
     tests = (
-        test_readme,
+        test_legacy_cli_guide,
         test_module_development_example,
         test_expert_recommends_behavior_before_a_complete_new_host,
         test_expert_description_preserves_routing_without_examples,
