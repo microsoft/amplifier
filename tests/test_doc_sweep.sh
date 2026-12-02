@@ -40,15 +40,15 @@ check() {
 echo "=== Task 15: Main Repo Documentation Sweep - Verification ==="
 echo ""
 
-# README.md checks
-check "README.md has no gpt-5.1 references" \
-    "empty" grep -n "gpt-5\.1" README.md
+# docs/LEGACY-CLI.md checks
+check "docs/LEGACY-CLI.md has no gpt-5.1 references" \
+    "empty" grep -n "gpt-5\.1" docs/LEGACY-CLI.md
 
-check "README.md has no gpt-5.2 references" \
-    "empty" grep -n "gpt-5\.2" README.md
+check "docs/LEGACY-CLI.md has no gpt-5.2 references" \
+    "empty" grep -n "gpt-5\.2" docs/LEGACY-CLI.md
 
-check "README.md has gpt-5.5 references (replacements applied)" \
-    "nonempty" grep -n "gpt-5\.4" README.md
+check "docs/LEGACY-CLI.md has gpt-5.5 references (replacements applied)" \
+    "nonempty" grep -n "gpt-5\.4" docs/LEGACY-CLI.md
 
 # USER_GUIDE.md checks
 check "USER_GUIDE.md has no gpt-5.1 references" \
