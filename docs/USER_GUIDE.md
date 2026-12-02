@@ -14,7 +14,7 @@ Complete guide to using Amplifier for AI-assisted development.
 
 ## Installation
 
-See [../README.md](../README.md#quick-start---zero-to-working-in-90-seconds) for complete installation guide.
+See the [legacy CLI quick start](LEGACY-CLI.md#cli-quick-start) for installation instructions.
 
 **Quick summary:**
 

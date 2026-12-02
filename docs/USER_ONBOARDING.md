@@ -92,7 +92,7 @@ Which bundle? [1] foundation [2] dev [3] full: 1
 Ready! Try: amplifier run "Hello world"
 ```
 
-**Note:** Azure OpenAI has additional setup (endpoint, deployment name, auth method). See examples in [amplifier/README.md](../amplifier/README.md#quick-start).
+**Note:** Azure OpenAI has additional setup (endpoint, deployment name, auth method). See examples in the [legacy CLI quick start](LEGACY-CLI.md#cli-quick-start).
 
 **That's it!** You're configured and ready to use Amplifier.
 
