@@ -183,14 +183,7 @@ h1 span {
   width:390px;
   height:390px;
 }
-.art-caption {
-  position:absolute;
-  bottom:-6px;
-  font-size:11px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:#777488;
-}
+
 .downloads {
   border-top:1px solid var(--line);
   padding-top:48px;
@@ -397,9 +390,6 @@ footer nav {
   }
   .intro {
     font-size:17px;
-  }
-  .art-caption {
-    display:none;
   }
   .section-heading {
     display:block;
