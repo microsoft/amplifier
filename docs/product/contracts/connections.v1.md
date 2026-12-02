@@ -1,0 +1,37 @@
+# Amplifier connections contract
+
+Approved product direction; implementation is being qualified. Parent: [product vision](../VISION.md). Consumers: workspace,
+Tempo, settings, notifications and launchers.
+
+## Promises
+
+1. **CN1 — Register once.** One per-user application owner supplies the saved
+   computer list to every experience. Add, rename and remove actions use that
+   owner. The list remains usable without a running local service. Extend the
+   existing native registry rather than synchronize separate editable lists.
+2. **CN2 — Keep identity and destination.** A registration identifies a service
+   and account independently of its friendly name or address. Commands, replies
+   and shortcuts retain their original computer and chat through selection
+   changes and reconnects. An unavailable destination never becomes another one.
+3. **CN3 — Keep access separate.** Store credentials using the platform's private
+   storage and isolate each connection's web sign-in. A viewing connection does
+   not grant Amplifier Reach control. Explicitly associated services may share a
+   computer presentation; matching names or addresses do not establish identity.
+4. **CN4 — Manage connections clearly.** Settings distinguishes app preferences
+   from settings of the displayed computer. Disconnect ends the local connection;
+   forgetting removes its saved access without deleting remote work or stopping
+   its service. Unsent input and uncertain delivery receive a recoverable outcome.
+   A problem with one connection does not disable healthy ones.
+5. **CN5 — Synchronize only by choice.** Sharing a list across experiences does
+   not imply cross-device synchronization, credential copying or remote enrollment.
+   Such capabilities need their own explicit contract.
+
+## How to recognize a failure
+
+Add and rename a remote computer once, then use it through a window, Tempo and
+a shortcut. Disconnect while a reply is pending and switch the active window.
+It is broken if a second list needs editing, the reply changes destination,
+credentials cross accounts, or forgetting the connection stops remote work.
+
+General command identity and recovery remain with
+[CS1 and CS4](https://github.com/microsoft/amplifier-unified/blob/main/contracts/client-state.v1.md).
