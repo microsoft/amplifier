@@ -11,6 +11,9 @@ Implementation is authorized; existing user preferences remain preserved.
   with an informed choice when work would be interrupted. Remote services continue.
 - The same native app supports remote-only use. Local use remains the default.
 - Windows, Tempo, settings and launchers share one registered-computer list.
+- Native windows reuse the shared PWA header rather than adding title and
+  navigation rows. A compact computer menu and normal OS controls share that
+  space. Managing a connection and choosing the default are distinct actions.
 - Native support requires Windows 11 and the latest two generally released macOS
   major versions. Ubuntu remains the Linux/WSL direction.
 - Default-browser opening is available throughout. Experimental, Preview and
@@ -54,6 +57,11 @@ consumer/link. Until then, the current contracts remain in force.
 - Update product and consumer relationships in the Constellation registry and
   generated maps. Its family-specific installation policy does not automatically
   govern this product's update policy.
+- The native presentation adapter is intentionally narrow. Its shared
+  [wire contract](https://github.com/microsoft/amplifier-client-web/blob/main/docs/native-window.md)
+  carries header geometry and the current computer label, and opens the native
+  computer menu. Platform owners validate the bound main document and preserve
+  native dragging and window controls. There is no general script-command bridge.
 
 ## Delivery transition
 
