@@ -26,10 +26,17 @@ website, installers, native app and installed service.
    the selected channel into one plan per operation. Repair preserves the existing
    channel. Each layer retains one update owner, with one understandable experience;
    remote computers retain their own preferences.
+   Reuse compatible unchanged pieces for focused releases. One visible update
+   does not require a monolithic build or multiple owners of the same files.
 5. **DL5 — Finish with a usable application.** Native installation creates the
-   ordinary application entry and offers launch. OS pinning or trust consent uses
-   supported user interactions. Shell/headless remains independently usable with
-   browser/PWA access. Required OS consent is clear and handled early.
+   ordinary application entry and continues into the app or retained work. It
+   guides default local computer/browser configuration and required OS consent
+   in that same journey; denied optional access leaves a usable, honestly limited
+   result. OS pinning or trust consent uses supported user interactions. Existing
+   installs keep their identity, data and channel. Product-controlled defaults
+   advance the requested safe task, without a second vague Stop question or
+   another generic installation wizard. Shell/headless uses the same lifecycle
+   without installing a display or exposing remote control by default.
 6. **DL6 — Preserve and recover.** Install-over and repair preserve chats, identity,
    access and preferences. Recovery is reachable from an update failure and
    independently of the broken app. Verify downloads before execution. Keep required
