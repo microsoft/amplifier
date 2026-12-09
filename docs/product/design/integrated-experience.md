@@ -1,0 +1,260 @@
+# One Amplifier experience
+
+December 9, 2026. Product direction is approved; the screen arrangements below
+are design sketches, not shipped behavior or installed readiness evidence.
+[Interactive sketch](integrated-experience-sketch.html).
+The sketch explores navigation and scope; its styling is not a replacement
+appearance direction. Default ready examples represent completed supported setup;
+alternate setup/offline states demonstrate recovery without making those states
+the ordinary first-run destination.
+
+## Outcome
+
+An ordinary person installs Amplifier, starts work and finds one place to change
+settings or maintain that installation. Native menus, the workspace and the
+menu bar/tray are entrances to the same destinations. Reach and Sandbox feel like
+capabilities of the app and its agents, not products the person must assemble.
+
+There are two installation paths: native app and shell/headless. Both use the
+same service, work and maintenance owners. A native app can view remote work
+without installing another local service. A browser/PWA is another view of that
+work. It is not a third installation architecture.
+
+The [vision](../VISION.md), [capability contract](../contracts/capabilities.v1.md),
+[lifecycle](../contracts/lifecycle.v1.md) and
+[connections](../contracts/connections.v1.md) own the promises. This design
+builds on the existing shared [Settings direction](https://github.com/microsoft/amplifier-unified/blob/main/docs/clients/VISION.md#5-configuration-has-a-place-and-a-time)
+and [maintenance direction](https://github.com/microsoft/amplifier-unified/blob/main/docs/UPDATES.md#one-consumer-maintenance-experience).
+
+## Three experience sketches
+
+### Native app using this computer
+
+```text
+Amplifier                                      My Mac ▾
+Chats · Activity · Computers · Environments       Settings
+
+Chat: Check this change in an isolated environment
+  Sandbox · Ubuntu · on Build PC · Preparing
+  [View progress]                 (same work, no second launch)
+
+Settings — Amplifier on My Mac
+  General                 Start Amplifier at sign-in
+  AI & tools              Included tools and agent defaults
+  Computers & connections This Mac: browser / desktop access
+  Appearance & notifications
+                          Workspace, notifications, optional Tempo
+  Updates & repair        One status and Update action
+  Privacy & data          Access, storage, retention and reset
+```
+
+Ordinary local work defaults to this computer. The explicit Build PC example
+shows that a sandbox's location is part of its identity; it is never inferred
+from the currently visible chat window. Setup includes selected Reach/Sandbox
+software. Applicable OS setup stays in this journey. Already approved access is
+reused; no second pairing ritual is needed for the same local integration.
+
+With the service stopped, the app still opens local startup, connections and
+recovery settings. Opening the managed local workspace starts the service through
+its existing owner. Installing an app alone does not start an isolated computer.
+
+### Native app connected to another computer
+
+```text
+Amplifier                                         Work server ▾
+Chats · Activity · Computers · Environments          Settings
+
+Conversation lives on Work server
+  Computer access: My Mac — approved browser access
+  Sandbox: Ubuntu on Build PC — retained environment
+
+Updates & repair
+  This Mac: desktop app                 [Check]
+  Amplifier on Work server: service & tools  [Check]
+```
+
+One computer menu chooses which Amplifier the window displays. A conversation's
+computer-use target and sandbox location are separate selections. The existing
+verified connection identity may group workspace and control capabilities, while
+their grants remain independent. Viewing Work server never grants access to the Mac.
+
+Each named installation has one maintenance action. A remote service update does
+not update every linked computer. Device preferences explicitly say On this Mac;
+host configuration says On Work server. Switching a window preserves its original
+drafts and never changes an in-flight operation's target.
+
+### Browser connected to a shell/headless host
+
+```text
+Amplifier on Build PC
+Chats · Activity · Computers · Environments          Settings
+
+Computer access: linked targets available to Build PC
+Environments: Ubuntu on Build PC — Ready
+
+Settings — Amplifier on Build PC
+  Updates & repair       Host and included capabilities
+  Appearance             This browser / shared appearance
+  Computer access        Link or manage an authorized target
+```
+
+The shell installer includes applicable selected integrations and prints the
+service address and access instructions. Display-free operation stays useful.
+Browser use does not install a helper on the viewing computer or enable remote
+control. Existing service CLI intents expose the same check, update and recovery
+outcomes. A desktop viewer is offered only for a supported environment transport;
+otherwise usable command/file work remains available with a clear limitation.
+
+## One Settings destination
+
+Use the current shared groups and editors. Add native-only sections through
+platform adapters; do not reproduce host forms in every native repository.
+Native Settings, keyboard shortcuts, the embedded workspace and tray/menu-bar
+Settings open the same destination and carry its named computer/scope.
+
+| Group | Responsibility |
+| --- | --- |
+| General | Input, windows and startup; clearly distinguish background service availability from showing the native app |
+| AI & tools | AI connections, included tool capabilities and agent defaults; third-party tool management remains secondary |
+| Computers & connections | Amplifiers to view and explicitly associated browser/desktop access; clear labels for independent relationships |
+| Appearance & notifications | Workspace appearance, local OS/browser permissions and optional Tempo; labels match actual storage scope |
+| Updates & repair | Current installation status, one maintenance action, channel and repair; versions/diagnostics in Details |
+| Privacy & data | Grants, retained work, storage, backup, reset and removal with their existing meanings |
+
+Use the same accessible names across entry points. Workspace/chat overrides stay
+beside the workspace/chat they affect. Settings does not become a second
+place to select an active chat's tools or model.
+
+Local preferences and recovery must load without a healthy service. The native
+presentation adapter needs only a typed navigation extension for fixed Settings
+destinations, with a verified document and explicit target. It does not gain a
+general native-command bridge. Source changes must update the existing
+[native wire](https://github.com/microsoft/amplifier-client-web/blob/main/docs/native-window.md)
+and affected consumers together before using the extension.
+
+## Menus and maintenance
+
+| Surface | Intended role |
+| --- | --- |
+| App menu | About, Settings, Check for Updates and Quit; settings/update commands route to the common destination |
+| File | New Chat, New Window, Switch Computer, Open in Browser and Close Window |
+| Edit / View / Window | Familiar editing, layout, zoom, native window management and optional Tempo visibility |
+| Help | Help, feedback, troubleshooting and deliberate diagnostics |
+| Menu bar / tray | Current local status, Open, quick message, computer switching, common Settings/Updates, local start/stop and Quit |
+
+Repair, Reset and removal leave File. They remain in their Settings destinations
+and the independent installer/recovery route. An installed native workspace does
+not tell people to install a PWA or keep Python running. Obsolete browser-profile
+configuration is removed with its obsolete guidance. Tempo remains an optional
+experience under the same app, connections and settings.
+
+Updates & repair aggregates the named installation's selected app, service and
+included capabilities. The application and its web UI remain paired. Distinct
+native/runtime/tool versions stay in Details; a viewer-only result cannot claim
+that the connected host is current. Use existing replacement owners, channel
+selection and operation results. No second scheduler or operation store is needed.
+
+LC6 owns interruption; CX6 owns current feedback. Old attempts stay in diagnostics
+and do not create an acknowledgment queue. Current unavailable component upgrades
+do not imply that a healthy installation is broken. Close, Quit, Cancel and a
+maintenance relaunch retain their distinct meanings.
+
+## Reach as computer access
+
+Expose the existing Computers experience as a normal capability. Setup quietly
+inspects/reuses an authenticated helper, establishes Amplifier's own integration
+link, and guides only missing access. Readiness covers browser, native desktop,
+session and profile separately. Normal configuration stays in Amplifier; the
+scoped Reach management handoff is secondary troubleshooting.
+
+Use the public installation/readiness/enrollment APIs. Reach remains authoritative
+for devices, grants, browser profiles, input, jobs and interruption. Amplifier
+continues to own conversation selection and its existing `computers.*` actions.
+Managed package delivery replaces the current lazy first-use acquisition for
+included supported installations; an independently installed helper is borrowed
+through its supported interface, not overwritten or enrolled twice.
+
+OS grants, signed-in desktop availability and browser extension setup cannot be
+inferred from installed files. The current browser-profile integration needs an
+actual extension handshake. A native integration may start an owned local helper
+on demand through its existing owner; it does not silently enable Reach's separate
+remote listener or change a borrowed helper's login preference.
+
+## Sandbox as isolated work
+
+Expose Environments for retained computers and a contextual Run in a sandbox
+action for suitable work. Agents use the same capability within existing policy;
+users need not select VM engines or author tool configuration to perform a task.
+Each work card names the environment, its location and current result. Reopening
+that card observes the same retained identity.
+
+Include the selected tool, supported user-space dependencies and agent discovery
+in normal installation. Prepare platform engines/features and starting images
+through supported setup, with clear progress/storage and required OS or licensing
+steps. Preinstalled software is distinct from a running guest. A missing engine
+or unavailable platform gets one useful scoped explanation; do not claim Ready.
+
+Use a narrow provider adapter to Sandbox's public library through Unified's
+existing environment resource/admission owner. Sandbox owns instance and baseline
+identity, generation, engine operations, retention and durable task records.
+Existing Docker/Incus test environments are not renamed into Sandbox computers.
+The public MCP adapter alone does not expose the full desktop/task experience.
+
+Default resource handling should follow the requested task and saved policy:
+transient task resources can be cleaned after outputs are retained; named retained
+environments remain until removed. Do not ask Keep or Discard after every task.
+Expose Save session only for supported paths. Windows Sandbox closing discards
+its changes; an environment Stop is not a saved-memory checkpoint. Cancelling an
+agent turn is not a request to delete the environment. Uncertain effects are
+observed before retrying.
+
+Desktop integration requires its own supported, identity-preserving adapter:
+private VNC socket, authenticated local viewer or native Windows connection as
+appropriate. Neither the existing MCP App viewer nor Reach observing the host
+window establishes guest control. Do not widen generic webview permissions to
+make an unqualified desktop transport appear embedded.
+
+## Adding other included experiences
+
+Agent discovery exposes the installed, authorized capabilities with their actual
+targets and limitations. The existing Agent Instance decides how to use them;
+the integration does not add a parallel task planner. Deterministic operations
+need no model. Model-backed tool work uses a supported mapping from existing AI
+connections and normal activity/cost reporting, without requiring a second API-key
+form or copying credential stores. A provider the tool does not support remains
+explicit rather than silently becoming another paid service.
+
+An included experience needs a concrete user outcome, an existing domain owner,
+qualified package/platform scope, normal agent discovery, integrated progress and
+retained-work navigation, and update/removal behavior. Optional capabilities can
+fail independently. Use the same Settings, Canvas and activity mechanisms where
+they fit. This is a product selection criterion, not a new plugin framework or
+an instruction to bundle every catalog tool.
+
+First-class does not mean a permanent navigation item for every tool. Persistent
+computers and environments need a place to return to; one-off capabilities can
+appear in chat actions, activity and Canvas results. Keep ordinary chat uncluttered
+and expose setup only when it is relevant to the chosen capability.
+
+## Source assessment, not delivery evidence
+
+The December 9 investigation used these immutable inputs. No local helper,
+browser profile, VM, credential or live installation was changed or exercised.
+
+| Source | Observed integration boundary |
+| --- | --- |
+| Unified `5b4b5258b0a7a6871da6008201b637d3f5eede93` / web `f6b4456b664e828403e9ee883eea866c9eba9102` | Shared Settings exists; native and service settings/update surfaces differ. Reach selection is 0.3.0 / `08b65078…`; caller acquisition is lazy. No Sandbox-specific selection was found in the examined authored integration owners. |
+| Mac 0.1.23 source `0463582f6361c00d7361318916e3b0c97168411d` | Native Settings focuses on Tempo/connections; File includes recovery/removal. Native informational update feed and host updater remain separate. |
+| Reach main `1613c25a58e08b347e901d473bceb14ca3e47214` | Version 0.4.4; public setup/readiness/enrollment APIs. Dashboard is not an MCP App. This is a source assessment, not a new version selection. |
+| Sandbox main `de76e9d74084dd14e5dcb87cc9b65f6b57664ae2` | Version 0.21.0; library/manifest match release `f537dd95df576d39e47d41b31efcb6b5e3334fae`. Provider capabilities differ by platform; no packaged graphical/MCP App frontend. |
+| Smart Tools catalog `43e78c736bd9788b1c6c90fba31e30fb2c06bfb7` | Reach snapshot 0.4.3 at `8f2905c0fd923276c260d152e02695b0fadfc5cc`, source `main`, root distribution, manifest `common/amplifier_reach/SMART_TOOL.md`, captured `2026-12-09T03:29:05Z`. No listing/category/recommendation; appears under Other. Sandbox is not listed. Catalog facts are not readiness. |
+
+Reach's [public setup guidance](https://github.com/bkrabach/amplifier-smart-tool-reach/blob/1613c25a58e08b347e901d473bceb14ca3e47214/docs/AGENT_SETUP.md)
+and Sandbox's [platform matrix](https://github.com/bkrabach/amplifier-smart-tool-sandbox/blob/de76e9d74084dd14e5dcb87cc9b65f6b57664ae2/docs/options.md),
+[lifecycle](https://github.com/bkrabach/amplifier-smart-tool-sandbox/blob/de76e9d74084dd14e5dcb87cc9b65f6b57664ae2/docs/contracts/lifecycle.md)
+and [maintenance](https://github.com/bkrabach/amplifier-smart-tool-sandbox/blob/de76e9d74084dd14e5dcb87cc9b65f6b57664ae2/docs/maintenance.md)
+remain authoritative for their detailed capabilities. In particular, macOS
+Apple Silicon/Tart, Linux QEMU/KVM and eligible x64 Windows Sandbox are different
+upstream paths. Their records do not qualify every desktop, guest OS or architecture
+for Amplifier. Native app, tool package and complete user journey qualification
+must remain distinguishable in each delivery slice.

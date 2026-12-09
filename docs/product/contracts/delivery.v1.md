@@ -37,6 +37,9 @@ website, installers, native app and installed service.
    advance the requested safe task, without a second vague Stop question or
    another generic installation wizard. Shell/headless uses the same lifecycle
    without installing a display or exposing remote control by default.
+   Included capabilities follow the [capability contract](capabilities.v1.md):
+   select and provision their supported software through this installation,
+   rather than requiring a separate tool-shopping or package-installation step.
 6. **DL6 — Preserve and recover.** Install-over and repair preserve chats, identity,
    access and preferences. Recovery is reachable from an update failure and
    independently of the broken app. Verify downloads before execution. Keep required

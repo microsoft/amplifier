@@ -1,35 +1,65 @@
 # Implementation sequence
 
-Native workspace implementations and the consumer site are in development.
-Accepted contracts and passing source tests are not released capabilities.
-Current downloads remain described by the service release owner’s
+Updated December 9, 2026 for the approved integrated experience and included
+Reach/Sandbox direction. Native clients, installers and the consumer site have
+existing delivered paths; coverage differs by platform. Current downloads and
+qualification limits remain with the service release owner's
 [installation guide](https://github.com/microsoft/amplifier-unified/blob/main/docs/INSTALL.md).
+This sequence describes remaining integration work, not another availability list.
 
-1. **Adopt the agreements.** Place common product documents in
-   `microsoft/amplifier`, move platform extensions to their existing source owners,
-   and update old contract links and ecosystem relationships together. Keep one
-   authoritative promise per responsibility. New repositories use `bkrabach`.
-2. **Prove the native workspace.** In the existing Mac and Windows apps, establish
-   one local and one remote workspace using the existing registration owner.
-   Check sign-in, separate web sessions, streaming, files, clipboard, accessibility
-   and default-browser handoff before committing to a rendering engine. Assess
-   Ubuntu independently; a slow platform does not block the others.
-3. **Complete one usable native journey.** Connect launch, multiple windows,
-   Tempo, notification routing and local service controls through their current
-   owners. Preserve existing identities and preferences. Confirm window close,
-   explicit Quit, active-work choice, reconnect and remote-only behavior. New users start with Tempo hidden and local service sign-in startup enabled;
-   existing users keep their choices.
-4. **Prepare the consumer front door in parallel.** Build the simple static Pages
-   site with native downloads first and shell/headless below. Generate download
-   facts from the release owner, keep manual platform selection, and link existing
-   immutable assets while the catalog transition is prepared. Publish only claims
-   supported by the actual selected releases.
-5. **Deliver independently.** Extend catalog/readers compatibly before selecting
-   main-repository assets. Reuse unchanged signed installer bytes. Coordinate one
-   publisher per release, qualify affected installed journeys, and keep source
-   acceptance, package smoke and real-device results distinct.
+## Current design milestone
 
-The first acceptance milestone is an installed Amplifier app that opens a local
-workspace and a remote workspace, reaches either from Tempo, and closes or quits
-with the agreed effect on work. It does not require every platform or optional
-Dock grouping enhancement to finish at once.
+The [three sketches and owner map](design/integrated-experience.md) describe local
+native use, a native window connected to another computer, and a browser viewing
+a headless host. The [capability contract](contracts/capabilities.v1.md) records
+the new shared outcome. These documents and the interactive sketch are design
+artifacts; no tool version selection or product implementation is included.
+
+Follow [Converge](https://github.com/microsoft/amplifier-converge) by delivering
+small complete journeys through existing owners. Keep promises, proposed layout
+and actual qualification separate. Do not build an additional settings database,
+VM registry, updater or generic native-command bridge.
+
+## Delivery slices
+
+| Slice | Authoring owners and existing integration | Complete user outcome and affected proof |
+| --- | --- | --- |
+| 1. One Settings entrance | Canonical web client Settings navigation and native-window wire; Mac/Windows/Linux menu and preferences owners | Native menu, keyboard, tray and workspace open the same named destination. Local preferences/recovery work while host is unavailable. Check local, remote, multiple-window and browser-only routes; no target change or credentials in navigation. |
+| 2. Remove conflicting surfaces | Native menus and preferences; shared Settings and installation guidance | Remove obsolete Browser profile, embedded Install app instructions and File administration duplicates. Move Tempo/startup preferences into their proper sections; correct notification scope. Verify ordinary menu/keyboard/focus paths and preserve existing preferences. |
+| 3. One maintenance presentation | Existing native replacement, host update and installer owners; shared Updates & repair | Local installation reports app/service/included capability outcomes together. Remote targets stay named. Qualify idle/active/background update, offline repair and retained grants/work without introducing another scheduler or operation record. |
+| 4. Include current Reach integration | Unified `reach.source.json`, `reach_delivery`, `computers`; Reach's public installation/readiness/enrollment APIs; existing installer composers | Selected software is included, helper is reused or started through its owner, local setup completes in Amplifier. Check denied/partial grants, browser handshake, interactive session and borrowed installation behavior. A separate dashboard is optional troubleshooting. |
+| 5. Include Sandbox environment work | Exact Sandbox package selection; a narrow provider adapter through Unified's existing environment resource/admission owner; Sandbox's public library | A supported isolated task can create or reopen an environment, show progress/results and follow its retention policy from chat and Environments. Prove actual platform readiness, retained identities, cancellation, uncertain effects and removal. Existing Docker/Incus environments keep their identity and meaning. |
+| 6. Complete supported desktop journeys | Sandbox's existing display interfaces; native viewer adapters and shared environment presentation | Open the correct retained desktop without exposing viewer credentials or claiming control from a display handshake. Save/stop/discard differ by backend. Qualify actual guest/platform paths independently; command-only/headless use remains useful. |
+
+Slice 1 is the first product change. Reach package/API compatibility and Sandbox
+provider work can proceed alongside navigation work after explicit source and
+resource allocation. No single platform-specific desktop prerequisite blocks
+unrelated Settings fixes. Do not equate an MCP connection with a complete
+environment/provider integration.
+
+Existing owners keep authority: product agreements here; web implementation in
+`microsoft/amplifier-client-web`; host integration and selected artifacts in
+`microsoft/amplifier-unified`; platform source in its native repository; Reach
+and Sandbox mechanisms in their own repositories. One integration/release owner
+coordinates exact selections. A client/tool merge alone is not delivered Amplifier.
+
+## Qualification and completion
+
+For each slice, inspect affected consumers, run checks that distinguish the change
+from its prior failure, and reuse evidence whose relevant inputs are unchanged.
+A docs/sketch change does not justify a native build or broad release campaign.
+When a shared client selection has unbounded consumers, use the existing lane
+owner and source policy rather than creating another gate or duplicate run.
+
+Carry runtime changes through normal publication, installed smoke and every
+declared application target under the existing release contract. Reuse compatible
+native/runtime/tool artifacts. Keep source acceptance, selected package delivery,
+real device results and remaining unsupported paths explicit.
+
+The completed experience must support the three sketches through installation,
+ordinary work, Settings, maintenance and recovery. Check that a new person does
+not visit a tool catalog or maintain a second configuration dashboard; an agent
+discovers the actual authorized capability; reopening work keeps its identity;
+and updating or removing Amplifier preserves borrowed tools and retained data.
+Current state and active dependencies, not historical failures, determine what
+the next operation can do.

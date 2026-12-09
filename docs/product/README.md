@@ -16,6 +16,8 @@ interest. Common promises have one home; platform extensions add their differenc
 | Notifications and attention | [Attention](contracts/attention.v1.md) |
 | Starting, quitting and managing the service | [Lifecycle](contracts/lifecycle.v1.md) |
 | Downloads, installation, channels and repair | [Delivery](contracts/delivery.v1.md) |
+| Included computer access, Sandbox and future capabilities | [Integrated capabilities](contracts/capabilities.v1.md) |
+| One Settings experience, maintenance and capability journeys | [Design and three experience sketches](design/integrated-experience.md) |
 | Platform differences | [macOS](https://github.com/microsoft/amplifier-client-macos), [Windows](https://github.com/bkrabach/amplifier-client-windows), [Ubuntu and WSL](https://github.com/bkrabach/amplifier-client-linux) |
 | Remaining choices and existing-contract changes | [Decisions and adoption](decisions.md) |
 | Next implementation steps | [Implementation sequence](implementation.md) |
@@ -36,6 +38,8 @@ through appropriate developer and shell entry points.
 | Ubuntu implementation and extension | `bkrabach/amplifier-client-linux` (being established) |
 | Shared web UI | Existing `microsoft/amplifier-client-web` |
 | Current service APIs, runtime and integration | Existing `microsoft/amplifier-unified` |
+| Computer/browser interaction and its grants | Existing `bkrabach/amplifier-smart-tool-reach` |
+| Isolated environment mechanisms and their lifecycle | Existing `bkrabach/amplifier-smart-tool-sandbox` |
 | General ecosystem agreements and relationship map | Existing `microsoft/amplifier-constellation` |
 
 All new repositories start under `bkrabach`. Separate Tempo, connection-registry

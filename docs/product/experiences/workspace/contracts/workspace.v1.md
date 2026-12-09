@@ -54,6 +54,10 @@ specializes the native workspace without redefining host execution.
    remain usable. Menus and keyboard commands retain secondary actions and
    computer switching when a page is unavailable. Narrow windows, zoom and
    fullscreen preserve accessible controls without covering content.
-   The native adapter exposes only bounded window presentation and opening the
-   native computer menu; it grants no service, credential or computer-control access.
+   The native adapter exposes bounded window presentation and opening the native
+   computer menu. The December 9 direction also permits navigation to a declared
+   Settings destination with a named computer and scope. The canonical wire
+   contract and consumers must adopt that extension together before use. Navigation
+   grants no service, credential, filesystem or computer-control access and accepts
+   no arbitrary native command or destination URL.
    **Broken:** a native toolbar repeats the web navigation or a caption hides a control.

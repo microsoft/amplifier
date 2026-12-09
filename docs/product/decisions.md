@@ -23,6 +23,41 @@ Implementation is authorized; existing user preferences remain preserved.
 - The managed local service starts at sign-in by default for new local installations.
   Remote-only use starts no local service. Existing preferences remain unchanged.
 
+## December 9: one experience with included capabilities
+
+Brian approved proceeding with the integrated native and shell/headless design,
+including concrete experience sketches, and asked for Reach, Sandbox and suitable
+future experiences to be preinstalled, ready to use and tightly integrated. The
+following is accepted direction; the [design](design/integrated-experience.md)
+contains proposed screen arrangements and the [implementation sequence](implementation.md)
+separates remaining product work from this agreement.
+
+- One Settings experience serves native menu commands, workspace entry points and
+  tray/menu-bar shortcuts. Existing shared Settings groups and editors are the
+  starting point; local startup, connections and recovery remain usable offline.
+- Updates & repair describes the named installation through existing maintenance
+  owners. Component versions and historical diagnostics are secondary information.
+  LC6 and CX6 continue to own interruption and current-outcome behavior.
+- File and related native menus primarily manage work and windows. Repair, Reset
+  and removal belong to their Settings destinations and independent recovery entry.
+  Tempo is optional; it does not organize the whole app's preferences.
+- The connected Amplifier, the computer an agent can operate, and an isolated
+  environment are distinct concepts. Present them in one experience with explicit
+  relationships, not competing editable connection lists or an ambiguous Computer
+  selector. A change of tool target never relocates a chat or its agent implicitly.
+- Reach and Sandbox retain their canonical mechanisms, identity, grants and
+  lifecycle. Amplifier owns included delivery, agent availability, setup guidance,
+  user-facing controls and combined readiness. This consolidation adds no duplicate
+  host execution runtime, editable catalog, updater daemon or operation store.
+- Preinstalled software does not claim that every OS feature, interactive session,
+  image or grant is present. Handle necessary prerequisites in the normal journey;
+  only observed, authorized capabilities are presented as ready. Preserve existing
+  working installations and approvals instead of creating parallel ones.
+- The native adapter may gain a narrow, typed Settings-navigation request. It
+  selects a declared destination and scope; it does not execute native commands or
+  convey credentials. Update the canonical wire contract and its consumers before
+  using that extension. The currently released adapter remains unchanged here.
+
 ## Choices still to settle
 
 1. **Per-computer OS icons.** Same-app shortcuts and exact destinations are included.
