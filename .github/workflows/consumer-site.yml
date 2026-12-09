@@ -25,7 +25,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_site.py
       - run: node --test tests/site-detection.test.cjs
       - run: python3 scripts/build_site.py
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4; pins its nested upload action
         with:
           path: dist/site
   deploy:
