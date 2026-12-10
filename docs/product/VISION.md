@@ -24,10 +24,11 @@ service. Native windows display the web interface supplied by their connected
 service, so ordinary interface improvements do not require another native build.
 The product remains Amplifier as its underlying service evolves.
 
-Each installation has one Settings experience and one Updates & repair
-destination. Native menus, the menu bar or tray, and the workspace lead to those
-same destinations. Settings names the computer a change affects; local app
-preferences and recovery remain available when the service is unavailable.
+Each installation has one Settings experience, with Updates & repair inside it.
+Updates has no separate workspace or sidebar section. Native menus, the menu bar
+or tray, and the workspace lead to that same Settings destination. Settings names
+the computer a change affects; local app preferences and recovery remain available
+when the service is unavailable.
 People manage their work, not separate native, web and service products.
 
 Computer access through Amplifier Reach and isolated work through Amplifier

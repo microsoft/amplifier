@@ -18,6 +18,7 @@ interest. Common promises have one home; platform extensions add their differenc
 | Downloads, installation, channels and repair | [Delivery](contracts/delivery.v1.md) |
 | Included computer access, Sandbox and future capabilities | [Integrated capabilities](contracts/capabilities.v1.md) |
 | One Settings experience, maintenance and capability journeys | [Design and three experience sketches](design/integrated-experience.md) |
+| Parallel-proposal synthesis and remaining choices | [Shareable comparison](design/integrated-experience-comparison.md) |
 | Platform differences | [macOS](https://github.com/microsoft/amplifier-client-macos), [Windows](https://github.com/bkrabach/amplifier-client-windows), [Ubuntu and WSL](https://github.com/bkrabach/amplifier-client-linux) |
 | Remaining choices and existing-contract changes | [Decisions and adoption](decisions.md) |
 | Next implementation steps | [Implementation sequence](implementation.md) |

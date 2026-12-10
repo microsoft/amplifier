@@ -1,8 +1,10 @@
 # One Amplifier experience
 
-December 9, 2026. Product direction is approved; the screen arrangements below
-are design sketches, not shipped behavior or installed readiness evidence.
+Revised December 10, 2026. Product direction is approved; the screen arrangements
+below are design sketches, not shipped behavior or installed readiness evidence.
 [Interactive sketch](integrated-experience-sketch.html).
+The [parallel-proposal comparison](integrated-experience-comparison.md) explains
+the adopted refinements, retained choices and questions for cross-consideration.
 The sketch explores navigation and scope; its styling is not a replacement
 appearance direction. Default ready examples represent completed supported setup;
 alternate setup/offline states demonstrate recovery without making those states
@@ -68,7 +70,7 @@ Conversation lives on Work server
   Computer access: My Mac — approved browser access
   Sandbox: Ubuntu on Build PC — retained environment
 
-Updates & repair
+Settings → Updates & repair
   This Mac: desktop app                 [Check]
   Amplifier on Work server: service & tools  [Check]
 ```
@@ -101,9 +103,12 @@ Settings — Amplifier on Build PC
 The shell installer includes applicable selected integrations and prints the
 service address and access instructions. Display-free operation stays useful.
 Browser use does not install a helper on the viewing computer or enable remote
-control. Existing service CLI intents expose the same check, update and recovery
-outcomes. A desktop viewer is offered only for a supported environment transport;
-otherwise usable command/file work remains available with a clear limitation.
+control. Headless command parity is required implementation work: the examined
+CLI already exposes service lifecycle/status operations, but has no application
+update or channel command. Extend that owner to expose the same check, update and
+recovery outcomes without requiring a browser. A desktop viewer is offered only
+for a supported environment transport; otherwise usable command/file work remains
+available with a clear limitation.
 
 ## One Settings destination
 
@@ -111,10 +116,13 @@ Use the current shared groups and editors. Add native-only sections through
 platform adapters; do not reproduce host forms in every native repository.
 Native Settings, keyboard shortcuts, the embedded workspace and tray/menu-bar
 Settings open the same destination and carry its named computer/scope.
+The workspace header keeps Settings reachable when the sidebar is closed. Updates
+& repair lives only inside Settings; there is no separate global Updates section.
+Native Check for Updates commands and actionable update notices open that section.
 
 | Group | Responsibility |
 | --- | --- |
-| General | Input, windows and startup; clearly distinguish background service availability from showing the native app |
+| General | Input, windows, startup and About; clearly distinguish background service availability from showing the native app |
 | AI & tools | AI connections, included tool capabilities and agent defaults; third-party tool management remains secondary |
 | Computers & connections | Amplifiers to view and explicitly associated browser/desktop access; clear labels for independent relationships |
 | Appearance & notifications | Workspace appearance, local OS/browser permissions and optional Tempo; labels match actual storage scope |
@@ -124,6 +132,20 @@ Settings open the same destination and carry its named computer/scope.
 Use the same accessible names across entry points. Workspace/chat overrides stay
 beside the workspace/chat they affect. Settings does not become a second
 place to select an active chat's tools or model.
+
+Use scope labels beside the relevant setting: On this Mac for local preferences,
+On Work server for the viewed installation, and This browser where appropriate.
+Avoid calling a remote host This computer. Keep the six functional groups rather
+than adding a catch-all This app group that duplicates them. When a preference
+needs a native pane or an OS settings page, open it deliberately from its owning
+section and preserve the Settings destination on return. This can ship before
+inline native preferences; it must remain usable without the service.
+
+About is a compact view of the named installation's release and observed parts,
+reached from General and the native About command. A component version belongs
+in Details; a bootstrap filename is not the installed product version. Sign out
+names the displayed account/host and ends that session. Forgetting a connection,
+revoking computer access and stopping the service retain their separate meanings.
 
 Local preferences and recovery must load without a healthy service. The native
 presentation adapter needs only a typed navigation extension for fixed Settings
@@ -139,8 +161,8 @@ and affected consumers together before using the extension.
 | App menu | About, Settings, Check for Updates and Quit; settings/update commands route to the common destination |
 | File | New Chat, New Window, Switch Computer, Open in Browser and Close Window |
 | Edit / View / Window | Familiar editing, layout, zoom, native window management and optional Tempo visibility |
-| Help | Help, feedback, troubleshooting and deliberate diagnostics |
-| Menu bar / tray | Current local status, Open, quick message, computer switching, common Settings/Updates, local start/stop and Quit |
+| Help | Help, feedback, deliberate diagnostics and a Repair entry usable when the service is down |
+| Menu bar / tray | Actual local service state, Open, optional quick message, computer switching, Settings, Check for Updates, local Start/Stop/Restart and Quit |
 
 Repair, Reset and removal leave File. They remain in their Settings destinations
 and the independent installer/recovery route. An installed native workspace does
@@ -148,11 +170,36 @@ not tell people to install a PWA or keep Python running. Obsolete browser-profil
 configuration is removed with its obsolete guidance. Tempo remains an optional
 experience under the same app, connections and settings.
 
+Keep native menu access visible on Windows and Linux after the shared header
+loads; preserve platform keyboard conventions rather than forcing identical menu
+chrome. Keep the tray short. Quick capture remains useful where Tempo supports it;
+chat browsing and saved-message management belong in the workspace or Tempo.
+The primary installed entry is Amplifier. Retire redundant status/stop launchers
+only when their ordinary replacement and accessibility paths are delivered.
+
 Updates & repair aggregates the named installation's selected app, service and
 included capabilities. The application and its web UI remain paired. Distinct
 native/runtime/tool versions stay in Details; a viewer-only result cannot claim
 that the connected host is current. Use existing replacement owners, channel
 selection and operation results. No second scheduler or operation store is needed.
+
+Derive the installed-parts summary from the existing selected release recipe and
+observed installation, extending the schema through its supported transition.
+Do not maintain a second editable inventory. A single Update intent coordinates
+the applicable existing replacement owners; it does not force replacement of
+every part or pretend that rollback is atomic across independently updated parts.
+Report the current combined outcome and the specific part needing action. Local
+native preferences and installer repair remain reachable when the service fails.
+
+The native app, browser and CLI share maintenance intents and observable results.
+This is a common command meaning over existing owners, not a requirement that
+every operation pass through a healthy web service. Extend the current launcher
+and service command owners for installation status, check/update and channel
+selection, with a structured result for native callers and scripts. Command names
+and transports must be verified in implementation before appearing in user help.
+Browser service controls address the explicitly named, authenticated host; they
+do not gain local-machine authority from running in a browser. A restart reports
+that same operation after reconnection instead of issuing another one.
 
 LC6 owns interruption; CX6 owns current feedback. Old attempts stay in diagnostics
 and do not create an acknowledgment queue. Current unavailable component upgrades

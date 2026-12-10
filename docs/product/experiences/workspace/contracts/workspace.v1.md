@@ -54,6 +54,9 @@ specializes the native workspace without redefining host execution.
    remain usable. Menus and keyboard commands retain secondary actions and
    computer switching when a page is unavailable. Narrow windows, zoom and
    fullscreen preserve accessible controls without covering content.
+   Settings remains reachable with the sidebar closed. Updates & repair is inside
+   Settings and has no separate workspace/sidebar section; update entry points
+   navigate to that section for the intended installation.
    The native adapter exposes bounded window presentation and opening the native
    computer menu. The December 9 direction also permits navigation to a declared
    Settings destination with a named computer and scope. The canonical wire

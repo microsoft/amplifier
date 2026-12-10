@@ -58,6 +58,18 @@ separates remaining product work from this agreement.
   convey credentials. Update the canonical wire contract and its consumers before
   using that extension. The currently released adapter remains unchanged here.
 
+## December 10: Updates belongs in Settings
+
+Brian confirmed that Updates needs no separate sidebar section. Updates & repair
+is a section of Settings; any native Check for Updates command opens that section
+for the named installation. The sketch now has one persistent Settings entrance.
+
+The [comparison with the parallel proposal](design/integrated-experience-comparison.md)
+records recommendations incorporated into the working design and choices still
+requiring implementation evidence. The comparison does not authorize replacing
+borrowed Reach installations, changing signing identity or package ownership, or
+merging distinct environment lifecycles. It adds no runtime implementation.
+
 ## Choices still to settle
 
 1. **Per-computer OS icons.** Same-app shortcuts and exact destinations are included.
