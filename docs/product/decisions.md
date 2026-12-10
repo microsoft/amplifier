@@ -53,10 +53,11 @@ separates remaining product work from this agreement.
   image or grant is present. Handle necessary prerequisites in the normal journey;
   only observed, authorized capabilities are presented as ready. Preserve existing
   working installations and approvals instead of creating parallel ones.
-- The native adapter may gain a narrow, typed Settings-navigation request. It
-  selects a declared destination and scope; it does not execute native commands or
-  convey credentials. Update the canonical wire contract and its consumers before
-  using that extension. The currently released adapter remains unchanged here.
+- Settings navigation selects a declared destination in the existing connected
+  workspace. It does not execute native commands or convey credentials. Source
+  inspection on December 10 superseded the initially proposed native navigation
+  message: ordinary web Settings links can extend the existing page entry path
+  without changing the native wire.
 
 ## December 10: Updates belongs in Settings
 
@@ -69,6 +70,18 @@ records recommendations incorporated into the working design and choices still
 requiring implementation evidence. The comparison does not authorize replacing
 borrowed Reach installations, changing signing identity or package ownership, or
 merging distinct environment lifecycles. It adds no runtime implementation.
+
+The second proposal pass adds an explicit naming task, per-platform baselines and
+working CLI names. Simplification takes priority over a new integration framework:
+reuse existing Settings links and action owners, extend `service status --json`,
+and keep `update`/`channel` as thin commands. Native preference panes stay with their
+existing offline owner. Reach already has a signed/notarized Mac helper; changing
+its identity is not needed for integration. Consumer wording can be simplified
+without rotating certificates or renaming stable installation identifiers.
+
+The first implementation combines navigation, safe wording and removal of
+superseded controls into one complete user journey. It does not wait on a new
+recipe schema, signing identity, environment merge or all-platform desktop viewer.
 
 ## Choices still to settle
 

@@ -133,8 +133,10 @@ Use the same accessible names across entry points. Workspace/chat overrides stay
 beside the workspace/chat they affect. Settings does not become a second
 place to select an active chat's tools or model.
 
-Use scope labels beside the relevant setting: On this Mac for local preferences,
-On Work server for the viewed installation, and This browser where appropriate.
+Use scope labels at the relevant group or setting: On this Mac for local
+preferences, On Work server for the viewed installation, and This browser where
+appropriate. A group heading can name a shared scope once; label individual rows
+only when their scope differs. Do not add a target selector to every preference.
 Avoid calling a remote host This computer. Keep the six functional groups rather
 than adding a catch-all This app group that duplicates them. When a preference
 needs a native pane or an OS settings page, open it deliberately from its owning
@@ -147,12 +149,19 @@ in Details; a bootstrap filename is not the installed product version. Sign out
 names the displayed account/host and ends that session. Forgetting a connection,
 revoking computer access and stopping the service retain their separate meanings.
 
-Local preferences and recovery must load without a healthy service. The native
-presentation adapter needs only a typed navigation extension for fixed Settings
-destinations, with a verified document and explicit target. It does not gain a
-general native-command bridge. Source changes must update the existing
-[native wire](https://github.com/microsoft/amplifier-client-web/blob/main/docs/native-window.md)
-and affected consumers together before using the extension.
+Local preferences and recovery must load without a healthy service. For web-owned
+Settings, extend the existing `settingsEntry` links to the existing built-in page
+identities and reuse `settingsPatch`/`view.update`. The native menu uses its current
+registered workspace address; `?settings=updates` selects a page, not a different
+host or an action. This needs no new native message protocol, scope token or router.
+The existing [native wire](https://github.com/microsoft/amplifier-client-web/blob/main/docs/native-window.md)
+can remain unchanged for this slice.
+
+The current link is consumed at document startup. In an already open workspace,
+reuse its normal navigation and private-draft handling; indiscriminate reload is
+not an acceptable shortcut. Native-only preference panes remain with the local
+owner. A later web-to-native pane entrance, if needed, is a concrete bounded
+interaction to assess then, not a reason to build a general preference bridge now.
 
 ## Menus and maintenance
 
@@ -162,7 +171,7 @@ and affected consumers together before using the extension.
 | File | New Chat, New Window, Switch Computer, Open in Browser and Close Window |
 | Edit / View / Window | Familiar editing, layout, zoom, native window management and optional Tempo visibility |
 | Help | Help, feedback, deliberate diagnostics and a Repair entry usable when the service is down |
-| Menu bar / tray | Actual local service state, Open, optional quick message, computer switching, Settings, Check for Updates, local Start/Stop/Restart and Quit |
+| Menu bar / tray | Actual local service state, Open, optional quick message, local Start/Stop/Restart, Settings and Quit |
 
 Repair, Reset and removal leave File. They remain in their Settings destinations
 and the independent installer/recovery route. An installed native workspace does
@@ -177,11 +186,24 @@ chat browsing and saved-message management belong in the workspace or Tempo.
 The primary installed entry is Amplifier. Retire redundant status/stop launchers
 only when their ordinary replacement and accessibility paths are delivered.
 
+Use that short order as the tray starting point. Offer Start when stopped and
+Stop/Restart when running, rather than three permanently unavailable choices.
+Computer switching stays in the workspace's existing menu; a platform quick
+switcher is optional, not another saved-computer owner. Check for Updates may
+remain a familiar app-menu shortcut into Settings, with no separate policy toggle
+in the tray. Preserve recovery of genuinely unsent messages when moving Saved
+messages out of a tray; historical failure acknowledgments are a different concern.
+
 Updates & repair aggregates the named installation's selected app, service and
 included capabilities. The application and its web UI remain paired. Distinct
 native/runtime/tool versions stay in Details; a viewer-only result cannot claim
 that the connected host is current. Use existing replacement owners, channel
 selection and operation results. No second scheduler or operation store is needed.
+Ordinary use shows the current outcome and a direct Update action. Put channel
+selection and component versions in secondary detail, default to Recommended and
+do not ask for a channel at first run. The December 9 promotions reached all three
+channels within minutes; the labels must not promise an unimplemented soak period.
+Keep the existing channel policy for deliberate operator choices.
 
 Derive the installed-parts summary from the existing selected release recipe and
 observed installation, extending the schema through its supported transition.
@@ -201,10 +223,47 @@ Browser service controls address the explicitly named, authenticated host; they
 do not gain local-machine authority from running in a browser. A restart reports
 that same operation after reconnection instead of issuing another one.
 
+Use these working command names, implemented by thin adapters:
+
+| Command | Existing owner and intended behavior |
+| --- | --- |
+| `amplifier-unified service status --json` | Keep the existing command and health observation; add the update owner's published state and known installed parts. Status itself does not check for releases, download, prepare or create a host. |
+| `amplifier-unified update --check` | Submit the existing `updates.check` intent once. |
+| `amplifier-unified update` | Submit the existing `updates.install` intent once and observe that operation's progress/result. |
+| `amplifier-unified channel [name]` | Read the existing channel setting, or change it through `settings.update`; preserve its validation and existing operation semantics. |
+
+Only the first command exists in the examined source. These proposed names avoid
+a second top-level status implementation. Keep accepted versus completed outcomes
+clear in structured output. Do not reuse the headless chat command's temporary-host
+fallback for maintenance; an unavailable service uses the existing explicit
+Start/Repair path. Do not add another health polling loop or maintenance database.
+
 LC6 owns interruption; CX6 owns current feedback. Old attempts stay in diagnostics
 and do not create an acknowledgment queue. Current unavailable component upgrades
 do not imply that a healthy installation is broken. Close, Quit, Cancel and a
 maintenance relaunch retain their distinct meanings.
+
+## Simplify the mechanisms as well as the screens
+
+The first delivery should remove duplicate navigation, policy controls and code,
+not put another coordinator in front of them. The existing owners already perform
+most actions. A shared product contract describes outcomes; it is not a new runtime
+framework to build before the Settings links can work.
+
+Use the current-dependency rule from the update work: an old chat, failed attempt
+or saved configuration flag is not executing work. Block a replacement only for a
+current dependency on what it will replace. Preserve the few boundaries that keep
+active work and the intended installation intact; remove historical gating and
+duplicate admission elsewhere. An unavailable optional tool does not block an
+unrelated app update. Keep old failures in diagnostics, with no review/dismissal
+queue as the price of an otherwise usable installation.
+
+The [delivery sequence and removal list](../implementation.md) names the concrete
+starting points. Consolidate a repeated check at its authoritative operation
+instead of copying it into the web page, CLI and every native app. Remove a
+superseded path and its obsolete tests/guidance in the same implementation; retain
+only compatibility needed by an actual installed consumer. Do not add permanent
+aliases, inventories or migration services for hypothetical future consumers.
 
 ## Reach as computer access
 

@@ -2,7 +2,7 @@
 
 Updated December 10, 2026 for the approved integrated experience and included
 Reach/Sandbox direction. Native clients, installers and the consumer site have
-existing delivered paths; coverage differs by platform. Current downloads and
+existing delivered paths. Current downloads and
 qualification limits remain with the service release owner's
 [installation guide](https://github.com/microsoft/amplifier-unified/blob/main/docs/INSTALL.md).
 This sequence describes remaining integration work, not another availability list.
@@ -20,22 +20,72 @@ small complete journeys through existing owners. Keep promises, proposed layout
 and actual qualification separate. Do not build an additional settings database,
 VM registry, updater or generic native-command bridge.
 
-## Delivery slices
+## Starting point by platform
+
+These are source baselines, not fresh device qualification: Mac
+[`0463582`](https://github.com/microsoft/amplifier-client-macos/tree/0463582f6361c00d7361318916e3b0c97168411d),
+Windows [`c34afab`](https://github.com/bkrabach/amplifier-client-windows/tree/c34afabe8bec5f422c10ea16b8180cef66d27c8d),
+Ubuntu [`455a0f2`](https://github.com/bkrabach/amplifier-client-linux/tree/455a0f21bb3f41813f1dc646851e8cfb9eef6bde).
+
+| Concern | Mac | Windows | Ubuntu |
+| --- | --- | --- | --- |
+| Native app updates | Sparkle checks/offers; examined feed links the paired installer, with no app archive enclosure | No native app updater in examined source | No native app updater in examined source; package ownership applies |
+| Native About | Shows app version | About tab has no actual version | No app-version summary |
+| Tray service controls | Counts/Tempo/chat entries; no actual service-state line or Start/Stop/Restart | Counts/Open/Tempo; no actual service-state line or Start/Stop/Restart | Observed state and Start/Stop/Restart already work through the existing owner |
+| Existing lifecycle transport | `HostSetupRunner.observeInstalled/service` already supports all three actions | `InstalledLocalService` and `ClientController` support start/stop; extend the existing action allowlist for restart | Reuse `LocalService` and existing observation; Computers also has lifecycle controls |
+| Native Settings / menu access | Four panes; app and status menus | Four tabs; workspace command menu needs a visible entrance | Computers window; keep menu reachable after shared-header integration |
+| Repair / Reset | File menu or package for repair; Reset opens authenticated web Settings | Setup repair; preference Reset unavailable | Setup or CLI repair; web/CLI Reset |
+
+The common design must not turn these differences into three new maintenance
+implementations. Reuse the available transport and add only the missing action or
+presentation. Reset is not offline repair, and a menu change does not implement
+an absent operation.
+
+## Four complete deliveries
 
 | Slice | Authoring owners and existing integration | Complete user outcome and affected proof |
 | --- | --- | --- |
-| 1. One Settings entrance | Canonical web client Settings navigation and native-window wire; Mac/Windows/Linux menu and preferences owners | Native menu, keyboard, tray and persistent workspace Settings entry open the same named destination. Updates & repair exists only within Settings. Local preferences/recovery work while host is unavailable. Check local, remote, multiple-window, compact/sidebar-closed and browser-only routes; no target change or credentials in navigation. |
-| 2. Remove conflicting surfaces | Native menus and preferences; shared Settings and installation guidance | Remove obsolete Browser profile, embedded Install app instructions and File administration duplicates. Move Tempo/startup preferences into their proper sections; correct notification scope. Add one About summary and deliberate account sign-out. Keep service Start/Stop/Restart reachable without a tray before retiring old entry points. Verify menu/keyboard/focus paths and preserve existing preferences. |
-| 3. One maintenance presentation and headless parity | Existing launcher/CLI, native replacement, host update, recipe and installer owners; Settings → Updates & repair | Local installation reports selected/observed app, service and included capability outcomes together. Extend the existing CLI for aggregate status, check/update and channel intents; current service status alone is not parity. Remote targets stay named. Qualify idle/active/background update, structured command results, offline repair and retained grants/work without introducing another scheduler or operation record. |
-| 4. Include current Reach integration | Unified `reach.source.json`, `reach_delivery`, `computers`; Reach's public installation/readiness/enrollment APIs; existing installer composers | Selected software is included, helper is reused or started through its owner, local setup completes in Amplifier. Check denied/partial grants, browser handshake, interactive session and borrowed installation behavior. A separate dashboard is optional troubleshooting. |
-| 5. Include Sandbox environment work | Exact Sandbox package selection; a narrow provider adapter through Unified's existing environment resource/admission owner; Sandbox's public library | A supported isolated task can create or reopen an environment, show progress/results and follow its retention policy from chat and Environments. Prove actual platform readiness, retained identities, cancellation, uncertain effects and removal. Existing Docker/Incus environments keep their identity and meaning. |
-| 6. Complete supported desktop journeys | Sandbox's existing display interfaces; native viewer adapters and shared environment presentation | Open the correct retained desktop without exposing viewer credentials or claiming control from a display handshake. Save/stop/discard differ by backend. Qualify actual guest/platform paths independently; command-only/headless use remains useful. |
+| 1. Find and use Settings | Canonical web Settings links/editors; native menus/preferences; existing consumer shell and guidance owners | Combine safe naming, navigation and removal of replaced controls. Native menu, keyboard, tray and persistent header open the same Settings destination, with Updates & repair inside it. Native-only preferences and offline recovery remain reachable. Check local/remote, multiple windows, compact/sidebar-closed, drafts and browser-only entry. No new native wire protocol or host-settings forms. |
+| 2. Understand and maintain the installation | Existing launcher/CLI, lifecycle, native replacement, host update, recipe and installer owners | One current outcome and Update action per named installation; one About summary and short tray with real service state. Implement the [thin CLI commands](design/integrated-experience.md#menus-and-maintenance), missing service actions and recipe-derived parts. Prove affected active/idle/background update, offline repair and headless outcomes. Remove duplicate policy controls and historical blocking, without another scheduler or operation store. |
+| 3. Use computer access without assembling Reach | Unified `reach.source.json`, `reach_delivery`, `computers`; Reach's public installation/readiness/enrollment APIs; existing installer composers | Include selected software, reuse or start the owned helper, complete necessary setup in Amplifier. Check partial/denied grants, browser handshake, interactive session and borrowed installations. Remove the required separate dashboard and duplicate owned tray/login integration once the replacement is usable. |
+| 4. Do isolated work inside Amplifier | Selected Sandbox package; narrow adapter through the existing environment owner; Sandbox library and existing display interfaces | Create or reopen supported environments from chat and Environments, show progress/results and follow retention policy. Existing Docker/Incus work keeps its identity. Deliver useful command/file work first; add actual supported desktop paths independently. No backend merge or all-platform viewer prerequisite. |
 
-Slice 1 is the first product change. Reach package/API compatibility and Sandbox
+These are complete outcomes, not four large PRs or successive release gates.
+The first delivery includes deleting its replaced paths. It does not wait for
+new recipe fields, a tool signing change or a new virtualization backend.
+Reach package/API compatibility and Sandbox
 provider work can proceed alongside navigation work after explicit source and
 resource allocation. No single platform-specific desktop prerequisite blocks
 unrelated Settings fixes. Do not equate an MCP connection with a complete
 environment/provider integration.
+
+### Naming and removal are implementation work
+
+Use **Amplifier** for consumer wording. The first delivery owns guidance, headings
+and menu labels along with navigation; it is not a separate branding campaign.
+On Windows, shortcut filenames/folders and Apps-list names also participate in
+existing installation receipts, and the certificate name is part of trust
+recognition. Keep stable internal identifiers and existing certificates. A visible
+shortcut/Apps-list rename must use the existing shell owner's bounded transition
+and update its actual readers; do not create an alias registry or migration service.
+Assess whether display text needs to be an identity check at all, while preserving
+recognition of installations already delivered. Cosmetic naming must not require
+another certificate consent or change the installation's identity.
+
+| Current path | Destination / removal |
+| --- | --- |
+| Three-name Settings URL list and repeated opening logic | Existing built-in page IDs and Settings navigation; no extra router or bridge |
+| Mac File Repair, Reset and removal entries | Existing Settings sections; independent Help/installer repair remains available offline |
+| Separate native policy toggles and duplicate host forms | Their existing owner, reached through Settings; local preferences remain usable without the host |
+| Native-embedded PWA installation / keep-Python-running guidance | Browser-only guidance |
+| Windows status/stop Start-menu shortcuts | Ordinary app entry and accessible service controls; retire after replacement works |
+| Tray chat browser / saved-message management | Workspace or Tempo, preserving any genuinely unaccepted message recovery |
+| Historical failure banners, review queues and stale-chat update blockers | Diagnostics; only current dependencies of the changed resources can block an operation |
+
+Delete obsolete code, tests and instructions with each replacement. Several
+convenient entrances to one owner are useful; several implementations of its
+policy are not. Do not remove OS consent, exact installation targeting or actual
+work preservation merely because the current implementation repeats those checks.
 
 The [parallel-proposal comparison](design/integrated-experience-comparison.md)
 records why recipe-derived inventory and command parity are included, while

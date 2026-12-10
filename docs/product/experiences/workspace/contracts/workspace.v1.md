@@ -58,9 +58,9 @@ specializes the native workspace without redefining host execution.
    Settings and has no separate workspace/sidebar section; update entry points
    navigate to that section for the intended installation.
    The native adapter exposes bounded window presentation and opening the native
-   computer menu. The December 9 direction also permits navigation to a declared
-   Settings destination with a named computer and scope. The canonical wire
-   contract and consumers must adopt that extension together before use. Navigation
-   grants no service, credential, filesystem or computer-control access and accepts
-   no arbitrary native command or destination URL.
+   computer menu. Web-owned Settings navigation reuses declared page links on the
+   existing connected workspace, with no new native message protocol required.
+   Native-only preferences and offline recovery remain with their local owner.
+   Navigation grants no service, credential, filesystem or computer-control access
+   and accepts no arbitrary native command or target-host parameter.
    **Broken:** a native toolbar repeats the web navigation or a caption hides a control.
