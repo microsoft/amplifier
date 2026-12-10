@@ -45,7 +45,7 @@ an absent operation.
 
 | Slice | Authoring owners and existing integration | Complete user outcome and affected proof |
 | --- | --- | --- |
-| 1. Find and use Settings | Canonical web Settings links/editors; native menus/preferences; existing consumer shell and guidance owners | Combine safe naming, navigation and removal of replaced controls. Native menu, keyboard, tray and persistent header open the same Settings destination, with Updates & repair inside it. Native-only preferences and offline recovery remain reachable. Check local/remote, multiple windows, compact/sidebar-closed, drafts and browser-only entry. No new native wire protocol or host-settings forms. |
+| 1. Find and use Settings | Canonical web Settings links/editors; native menus/preferences; existing consumer shell and guidance owners | Combine Amplifier naming, navigation and removal of replaced controls. Native menu, keyboard, tray and persistent header open the same Settings destination, with Updates & repair inside it. Native-only preferences and offline recovery remain reachable. Check local/remote, multiple windows, compact/sidebar-closed, drafts and browser-only entry. No new native wire protocol or host-settings forms. |
 | 2. Understand and maintain the installation | Existing launcher/CLI, lifecycle, native replacement, host update, recipe and installer owners | One current outcome and Update action per named installation; one About summary and short tray with real service state. Implement the [thin CLI commands](design/integrated-experience.md#menus-and-maintenance), missing service actions and recipe-derived parts. Prove affected active/idle/background update, offline repair and headless outcomes. Remove duplicate policy controls and historical blocking, without another scheduler or operation store. |
 | 3. Use computer access without assembling Reach | Unified `reach.source.json`, `reach_delivery`, `computers`; Reach's public installation/readiness/enrollment APIs; existing installer composers | Include selected software, reuse or start the owned helper, complete necessary setup in Amplifier. Check partial/denied grants, browser handshake, interactive session and borrowed installations. Remove the required separate dashboard and duplicate owned tray/login integration once the replacement is usable. |
 | 4. Do isolated work inside Amplifier | Selected Sandbox package; narrow adapter through the existing environment owner; Sandbox library and existing display interfaces | Create or reopen supported environments from chat and Environments, show progress/results and follow retention policy. Existing Docker/Incus work keeps its identity. Deliver useful command/file work first; add actual supported desktop paths independently. No backend merge or all-platform viewer prerequisite. |
@@ -61,16 +61,19 @@ environment/provider integration.
 
 ### Naming and removal are implementation work
 
-Use **Amplifier** for consumer wording. The first delivery owns guidance, headings
-and menu labels along with navigation; it is not a separate branding campaign.
-On Windows, shortcut filenames/folders and Apps-list names also participate in
-existing installation receipts, and the certificate name is part of trust
-recognition. Keep stable internal identifiers and existing certificates. A visible
-shortcut/Apps-list rename must use the existing shell owner's bounded transition
-and update its actual readers; do not create an alias registry or migration service.
-Assess whether display text needs to be an identity check at all, while preserving
-recognition of installations already delivered. Cosmetic naming must not require
-another certificate consent or change the installation's identity.
+Remove **Unified** from product branding. The first delivery owns consumer text,
+menus, shortcuts, Apps-list entries, OS-facing descriptions and the shell entry
+along with navigation. Brian explicitly accepts a one-time reinstall; use that
+option when it avoids permanent old/new naming branches.
+
+Windows shortcut paths, Apps-list names and certificate names currently participate
+in installation recognition. Update their actual readers together with the new
+installer, using the existing installation owner to carry over chats, settings,
+work and channel choice and retire the exact owned old entries. Normal OS approval
+or re-enrollment may be required once. Simplify presentation/identity coupling as
+part of that change instead of building an alias registry or migration service.
+Keep legacy recognition only at the supported transition, not throughout ordinary
+runtime behavior. Published artifacts and factual source references stay unchanged.
 
 | Current path | Destination / removal |
 | --- | --- |

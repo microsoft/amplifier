@@ -159,9 +159,22 @@ can remain unchanged for this slice.
 
 The current link is consumed at document startup. In an already open workspace,
 reuse its normal navigation and private-draft handling; indiscriminate reload is
-not an acceptable shortcut. Native-only preference panes remain with the local
-owner. A later web-to-native pane entrance, if needed, is a concrete bounded
-interaction to assess then, not a reason to build a general preference bridge now.
+not an acceptable shortcut. Preserve drafts and the selected computer, and restore
+focus on return. Native-only preference panes remain with the local owner. When
+the host is unavailable, keep those preferences and the relevant Start, Reconnect
+or Repair action reachable; explain unavailable host settings without creating
+an editable offline copy. A later web-to-native pane entrance, if needed, is a
+concrete interaction to assess then, not a reason to build a preference bridge now.
+
+## Product naming
+
+The finished experience says **Amplifier**, with no Unified product branding in
+app or installer text, menus, OS entries, command help or consumer instructions.
+Brian accepts a one-time reinstall, including normal OS approval where necessary,
+when that gives a cleaner transition. Carry over chats, settings, work and channel
+choice through the existing installer. Remove old/new naming branches rather than
+keep them indefinitely. Source repository names and historical published evidence
+are factual references, not consumer branding to rewrite.
 
 ## Menus and maintenance
 
@@ -223,18 +236,22 @@ Browser service controls address the explicitly named, authenticated host; they
 do not gain local-machine authority from running in a browser. A restart reports
 that same operation after reconnection instead of issuing another one.
 
-Use these working command names, implemented by thin adapters:
+Use these intended consumer command names, implemented by thin adapters:
 
 | Command | Existing owner and intended behavior |
 | --- | --- |
-| `amplifier-unified service status --json` | Keep the existing command and health observation; add the update owner's published state and known installed parts. Status itself does not check for releases, download, prepare or create a host. |
-| `amplifier-unified update --check` | Submit the existing `updates.check` intent once. |
-| `amplifier-unified update` | Submit the existing `updates.install` intent once and observe that operation's progress/result. |
-| `amplifier-unified channel [name]` | Read the existing channel setting, or change it through `settings.update`; preserve its validation and existing operation semantics. |
+| `amplifier service status --json` | Keep the existing command and health observation; add the update owner's published state and known installed parts. Status itself does not check for releases, download, prepare or create a host. |
+| `amplifier update --check` | Submit the existing `updates.check` intent once. |
+| `amplifier update` | Submit the existing `updates.install` intent once and observe that operation's progress/result. |
+| `amplifier channel [name]` | Read the existing channel setting, or change it through `settings.update`; preserve its validation and existing operation semantics. |
 
-Only the first command exists in the examined source. These proposed names avoid
-a second top-level status implementation. Keep accepted versus completed outcomes
-clear in structured output. Do not reuse the headless chat command's temporary-host
+The examined source exposes service status under `amplifier-unified`; the new
+consumer entry is `amplifier`. The older `amplifier-app-cli` also owns that command;
+resolve its ownership during the chosen installer transition, not through PATH
+ordering, permanent aliases or silent replacement of a separate installation.
+Update/channel actions remain proposed. Reuse the existing status implementation
+under the new name. Keep accepted versus completed outcomes clear in structured
+output. Do not reuse the headless chat command's temporary-host
 fallback for maintenance; an unavailable service uses the existing explicit
 Start/Repair path. Do not add another health polling loop or maintenance database.
 

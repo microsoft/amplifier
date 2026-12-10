@@ -23,7 +23,7 @@ not remaining disagreements.
 
 | Addition | Treatment |
 | --- | --- |
-| Explicit naming work | Include safe consumer wording in the first navigation/removal delivery. Use Amplifier visibly; do not turn branding into certificate replacement or another migration system. |
+| Explicit naming work | Remove Unified product branding in the first navigation/removal delivery. Brian accepts one reinstall where it avoids permanent compatibility paths; preserve work and use the existing installer transition. |
 | Per-platform starting points | The [implementation sequence](../implementation.md#starting-point-by-platform) now identifies actual updater, menus, Settings, service controls and repair gaps. Reuse the transports already present. |
 | Existing Settings allowlist | Extend `settingsEntry` using existing built-in page IDs. Native menus use the connected workspace's ordinary links. This removes our earlier proposed native-message extension. |
 | Concrete menu order and movement | Adopt the movement table, then shorten the tray further: state, Open, optional quick capture, applicable service controls, Settings, Quit. Computer switching stays in the workspace menu; Check for Updates can remain an app-menu shortcut into Settings. |
@@ -44,10 +44,11 @@ interaction it serves, not a general bridge built in advance.
 ordinary text, but the Start-menu folder/shortcut and Apps-list name are compared
 against installation receipts. The C# Setup reader independently recognizes the
 shortcut filename. `windows_tls` uses the cited name in the CA identity, which
-`windows_trust` recognizes. Change presentation now; keep those identities or make
-one bounded transition in their existing owner. Cosmetic naming must not require
-another certificate consent. Question redundant display-name identity coupling
-while changing that owner, rather than making it a permanent product rule.
+`windows_trust` recognizes. Brian has now explicitly accepted a one-time reinstall,
+so this is implementation scope, not a reason to retain Unified branding. Change
+those owned entries and readers together when needed, preserving data and using
+normal OS approval. Prefer one clean installer transition over permanent dual-name
+runtime paths. Question redundant display-name identity coupling while doing it.
 
 **One maintenance experience is not a new maintenance system.** Status observes;
 check checks; update runs the existing update action. Native, web and CLI must not
@@ -72,7 +73,7 @@ the authoritative operation; delete superseded code, tests and guidance together
 Actual active work, installation identity and OS consent still matter.
 
 **Four complete deliveries replace the six/seven-step plans.** Combine navigation,
-safe naming and deletion of duplicates; then maintenance/CLI parity; then Reach;
+Amplifier naming and deletion of duplicates; then maintenance/CLI parity; then Reach;
 then Sandbox, with desktop support delivered per supported path. These are useful
 outcomes through existing owners, not four monolithic PRs or release gates. The
 first does not wait for new recipe fields, signing identities or backend merges.
@@ -92,8 +93,9 @@ first does not wait for new recipe fields, signing identities or backend merges.
   historical failure acknowledgment queue.
 
 There is no need for another broad design investigation before the first delivery.
-Its concrete implementation questions are navigating an already open window
-without losing drafts, and keeping local preferences/recovery reachable offline.
+The implementation preserves drafts while navigating the existing window, and
+keeps local preferences/recovery reachable offline. These are the defaults, not
+additional questions for the user or reasons to build another settings store.
 
 ## Verified corrections and limits
 

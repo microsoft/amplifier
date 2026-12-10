@@ -76,12 +76,34 @@ working CLI names. Simplification takes priority over a new integration framewor
 reuse existing Settings links and action owners, extend `service status --json`,
 and keep `update`/`channel` as thin commands. Native preference panes stay with their
 existing offline owner. Reach already has a signed/notarized Mac helper; changing
-its identity is not needed for integration. Consumer wording can be simplified
-without rotating certificates or renaming stable installation identifiers.
+its identity is not needed for integration. Our earlier conservative branding
+recommendation is superseded by Brian's explicit reinstall decision below.
 
-The first implementation combines navigation, safe wording and removal of
+The first implementation combines navigation, Amplifier naming and removal of
 superseded controls into one complete user journey. It does not wait on a new
 recipe schema, signing identity, environment merge or all-platform desktop viewer.
+
+## December 10: Amplifier branding and a clean transition
+
+Brian directed removal of all Unified product branding and accepted a one-time
+reinstall if that makes the transition simpler. The finished app, installer,
+menus, shortcuts, Apps list, OS-facing descriptions, command help and consumer
+instructions say **Amplifier**. The intended shell entry is `amplifier`.
+
+Prefer one clean installer transition over permanent old/new naming branches.
+Owned paths, registrations and certificate identities may change where needed;
+normal OS approval or re-enrollment can occur once. Keep chats, settings, work and
+channel choice through the transition. Do not retain Unified branding solely to
+avoid a reinstall, or use reinstall as permission to discard the person's data.
+Existing repository references and historical release evidence remain accurate;
+this does not rename repositories or rewrite published artifacts.
+
+The two remaining UX implementation questions need no further product decision:
+Settings navigates within the current window without reloading away drafts or
+changing its computer. When the service is unavailable, the same Settings entry
+still reaches local preferences and the applicable Start, Reconnect or Repair
+route. Service-owned controls explain their unavailable state until connected;
+there is no second offline configuration store or another setup wizard.
 
 ## Choices still to settle
 
