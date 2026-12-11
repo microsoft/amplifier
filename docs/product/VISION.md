@@ -24,6 +24,26 @@ service. Native windows display the web interface supplied by their connected
 service, so ordinary interface improvements do not require another native build.
 The product remains Amplifier as its underlying service evolves.
 
+Each installation has one Settings experience, with Updates & repair inside it.
+Updates has no separate workspace or sidebar section. Native menus, the menu bar
+or tray, and the workspace lead to that same Settings destination. Settings names
+the computer a change affects; local app preferences and recovery remain available
+when the service is unavailable.
+Settings has one navigation and content surface. Native preferences appear in
+their functional groups through the shared presentation, rather than a second
+form beside it. The native application retains platform operations and carries
+that presentation locally for startup and recovery without a running service.
+People manage their work, not separate native, web and service products.
+
+Computer access through Amplifier Reach and isolated work through Amplifier
+Sandbox are built-in capabilities. Supported installations include their selected
+software and make it available to agents and people through the workspace.
+Ordinary use requires no separate tool installation or configuration dashboard.
+The same experience handles necessary operating-system setup and access, reports
+actual readiness, and keeps working capabilities usable when another is
+unavailable. Other integrated capabilities follow this same product responsibility;
+catalog membership alone does not make a tool part of the default installation.
+
 The consumer website leads with a suitable Recommended native download and an
 easy route to other computers. Shell/headless installation remains available
 below the primary journey. Installation ends with a recognizable application

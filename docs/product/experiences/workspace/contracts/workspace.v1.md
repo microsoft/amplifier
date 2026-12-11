@@ -54,6 +54,13 @@ specializes the native workspace without redefining host execution.
    remain usable. Menus and keyboard commands retain secondary actions and
    computer switching when a page is unavailable. Narrow windows, zoom and
    fullscreen preserve accessible controls without covering content.
-   The native adapter exposes only bounded window presentation and opening the
-   native computer menu; it grants no service, credential or computer-control access.
+   Settings remains reachable with the sidebar closed. Updates & repair is inside
+   Settings and has no separate workspace/sidebar section; update entry points
+   navigate to that section for the intended installation.
+   The native adapter exposes bounded window presentation and opening the native
+   computer menu. Web-owned Settings navigation reuses declared page links on the
+   existing connected workspace, with no new native message protocol required.
+   Native-only preferences and offline recovery remain with their local owner.
+   Navigation grants no service, credential, filesystem or computer-control access
+   and accepts no arbitrary native command or target-host parameter.
    **Broken:** a native toolbar repeats the web navigation or a caption hides a control.

@@ -19,6 +19,12 @@ website, installers, native app and installed service.
    original artifacts; the main repository publishes the exact selected installers.
    One release owner supplies the catalog and any generated website projection.
    Never replace published artifact bytes or rely on GitHub's latest marker.
+   The finished consumer experience uses Amplifier, with no Unified product
+   branding, including installed OS entries and command-line help. The approved
+   one-time branding transition may require reinstalling owned software and normal
+   OS consent for changed registrations or certificates. It preserves chats,
+   settings, retained work and channel choice; it is not a data reset. A clean
+   transition is preferable to permanent dual-brand runtime paths.
 4. **DL4 — Separate promotion from rebuilding.** Experimental, Preview and
    Recommended select released components. Promotion changes catalog selection;
    unchanged installers need no rebuild. Recommended is the consumer default;
@@ -33,11 +39,15 @@ website, installers, native app and installed service.
    guides default local computer/browser configuration and required OS consent
    in that same journey; denied optional access leaves a usable, honestly limited
    result. OS pinning or trust consent uses supported user interactions. Existing
-   installs keep their identity, data and channel. Product-controlled defaults
+   installs keep their identity, data and channel except for the explicit identity
+   transition in DL3. Product-controlled defaults
    advance the requested safe task, without a second vague Stop question or
    another generic installation wizard. Shell/headless uses the same lifecycle
    without installing a display or exposing remote control by default.
-6. **DL6 — Preserve and recover.** Install-over and repair preserve chats, identity,
+   Included capabilities follow the [capability contract](capabilities.v1.md):
+   select and provision their supported software through this installation,
+   rather than requiring a separate tool-shopping or package-installation step.
+6. **DL6 — Preserve and recover.** Ordinary install-over and repair preserve chats, identity,
    access and preferences. Recovery is reachable from an update failure and
    independently of the broken app. Verify downloads before execution. Keep required
    downloads prominent and build evidence outside the ordinary consumer asset list.
