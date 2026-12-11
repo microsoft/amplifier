@@ -1,6 +1,6 @@
 # Implementation sequence
 
-Updated December 10, 2026 for the approved integrated experience and included
+Updated December 11, 2026 for the approved integrated experience and included
 Reach/Sandbox direction. Native clients, installers and the consumer site have
 existing delivered paths. Current downloads and
 qualification limits remain with the service release owner's
@@ -45,7 +45,7 @@ an absent operation.
 
 | Slice | Authoring owners and existing integration | Complete user outcome and affected proof |
 | --- | --- | --- |
-| 1. Find and use Settings | Canonical web Settings links/editors; native menus/preferences; existing consumer shell and guidance owners | Combine Amplifier naming, navigation and removal of replaced controls. Native menu, keyboard, tray and persistent header open the same Settings destination, with Updates & repair inside it. Native-only preferences and offline recovery remain reachable. Check local/remote, multiple windows, compact/sidebar-closed, drafts and browser-only entry. No new native wire protocol or host-settings forms. |
+| 1. Find and use Settings | Canonical web Settings links/editors and shared local entry; explicit native preference operations; existing consumer shell and guidance owners | Combine Amplifier naming, navigation and removal of replaced controls. Native menu, keyboard, tray and persistent header open one Settings presentation, with Updates & repair inside it. Bundle the same components for offline local preferences and recovery. Check local/remote, multiple windows, compact/sidebar-closed, drafts and browser-only entry. Replace the native accessory/forms; keep platform operations in their existing owners. |
 | 2. Understand and maintain the installation | Existing launcher/CLI, lifecycle, native replacement, host update, recipe and installer owners | One current outcome and Update action per named installation; one About summary and short tray with real service state. Implement the [thin CLI commands](design/integrated-experience.md#menus-and-maintenance), missing service actions and recipe-derived parts. Prove affected active/idle/background update, offline repair and headless outcomes. Remove duplicate policy controls and historical blocking, without another scheduler or operation store. |
 | 3. Use computer access without assembling Reach | Unified `reach.source.json`, `reach_delivery`, `computers`; Reach's public installation/readiness/enrollment APIs; existing installer composers | Include selected software, reuse or start the owned helper, complete necessary setup in Amplifier. Check partial/denied grants, browser handshake, interactive session and borrowed installations. Remove the required separate dashboard and duplicate owned tray/login integration once the replacement is usable. |
 | 4. Do isolated work inside Amplifier | Selected Sandbox package; narrow adapter through the existing environment owner; Sandbox library and existing display interfaces | Create or reopen supported environments from chat and Environments, show progress/results and follow retention policy. Existing Docker/Incus work keeps its identity. Deliver useful command/file work first; add actual supported desktop paths independently. No backend merge or all-platform viewer prerequisite. |
@@ -79,7 +79,7 @@ runtime behavior. Published artifacts and factual source references stay unchang
 | --- | --- |
 | Three-name Settings URL list and repeated opening logic | Existing built-in page IDs and Settings navigation; no extra router or bridge |
 | Mac File Repair, Reset and removal entries | Existing Settings sections; independent Help/installer repair remains available offline |
-| Separate native policy toggles and duplicate host forms | Their existing owner, reached through Settings; local preferences remain usable without the host |
+| Separate native accessory forms and duplicate host controls | Shared Settings components calling the existing owners; the same local entry remains usable without the host |
 | Native-embedded PWA installation / keep-Python-running guidance | Browser-only guidance |
 | Windows status/stop Start-menu shortcuts | Ordinary app entry and accessible service controls; retire after replacement works |
 | Tray chat browser / saved-message management | Workspace or Tempo, preserving any genuinely unaccepted message recovery |
