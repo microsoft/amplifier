@@ -1,6 +1,6 @@
 # One Amplifier experience
 
-Revised December 10, 2026. Product direction is approved; the screen arrangements
+Revised December 11, 2026. Product direction is approved; the screen arrangements
 below are design sketches, not shipped behavior or installed readiness evidence.
 [Interactive sketch](integrated-experience-sketch.html).
 The [parallel-proposal comparison](integrated-experience-comparison.md) explains
@@ -112,8 +112,11 @@ available with a clear limitation.
 
 ## One Settings destination
 
-Use the current shared groups and editors. Add native-only sections through
-platform adapters; do not reproduce host forms in every native repository.
+Use the current shared groups and editors in one presentation. Native preferences
+belong inline in those groups. Remove the separate native accessory form, its
+duplicated headings and the web modal/backdrop inside a dedicated Settings view.
+Keep one navigation column, one content area and the user's chosen appearance.
+Native window controls and operating-system permission dialogs remain native.
 Native Settings, keyboard shortcuts, the embedded workspace and tray/menu-bar
 Settings open the same destination and carry its named computer/scope.
 The workspace header keeps Settings reachable when the sidebar is closed. Updates
@@ -138,10 +141,17 @@ preferences, On Work server for the viewed installation, and This browser where
 appropriate. A group heading can name a shared scope once; label individual rows
 only when their scope differs. Do not add a target selector to every preference.
 Avoid calling a remote host This computer. Keep the six functional groups rather
-than adding a catch-all This app group that duplicates them. When a preference
-needs a native pane or an OS settings page, open it deliberately from its owning
-section and preserve the Settings destination on return. This can ship before
-inline native preferences; it must remain usable without the service.
+than adding a catch-all This app group that duplicates them. Sensitive credential
+entry and OS permissions can open their existing native dialog deliberately from
+the relevant control, preserving the Settings destination on return. Ordinary
+preferences do not open a second native settings application.
+
+Computers & connections names the workspace and each available capability.
+"Chats & work: Running" and "Screen & files: Not set up" describe independent
+outcomes; a generic Disconnected summary must not make a working workspace appear
+broken. Group capabilities only when their existing identities establish the same
+computer. Put address/token editing in connection details and status-sharing links
+in advanced options, rather than a competing primary Linked instances tab.
 
 About is a compact view of the named installation's release and observed parts,
 reached from General and the native About command. A component version belongs
@@ -149,22 +159,30 @@ in Details; a bootstrap filename is not the installed product version. Sign out
 names the displayed account/host and ends that session. Forgetting a connection,
 revoking computer access and stopping the service retain their separate meanings.
 
-Local preferences and recovery must load without a healthy service. For web-owned
-Settings, extend the existing `settingsEntry` links to the existing built-in page
-identities and reuse `settingsPatch`/`view.update`. The native menu uses its current
-registered workspace address; `?settings=updates` selects a page, not a different
-host or an action. This needs no new native message protocol, scope token or router.
-The existing [native wire](https://github.com/microsoft/amplifier-client-web/blob/main/docs/native-window.md)
-can remain unchanged for this slice.
+Local preferences and recovery must load without a healthy service. Bundle a local
+entry built from the same shared Settings components with the native application;
+do not maintain a second offline form or editable copy of service settings.
+For web-owned settings, keep existing `settingsEntry`, `settingsPatch` and
+`view.update` navigation. The native menu uses its current registered workspace
+address; `?settings=updates` selects a page, not a different host or an action.
+
+Extend the [native interface](https://github.com/microsoft/amplifier-client-web/blob/main/docs/native-window.md)
+only with the explicit settings metadata and operations the shared controls need.
+The native adapter invokes existing preference, connection, credential, service
+and update owners. It retains the exact window/registration/frame binding and
+operation's target; external pages and subframes acquire no native authority.
+Credentials stay with their private owner and never enter shared page state.
+This is a concrete replacement for the accessory forms, not a general command
+bridge, preferences schema, synchronized store or another update coordinator.
 
 The current link is consumed at document startup. In an already open workspace,
 reuse its normal navigation and private-draft handling; indiscriminate reload is
 not an acceptable shortcut. Preserve drafts and the selected computer, and restore
-focus on return. Native-only preference panes remain with the local owner. When
-the host is unavailable, keep those preferences and the relevant Start, Reconnect
-or Repair action reachable; explain unavailable host settings without creating
-an editable offline copy. A later web-to-native pane entrance, if needed, is a
-concrete interaction to assess then, not a reason to build a preference bridge now.
+focus on return. When the host is unavailable, the same local presentation keeps
+preferences and the relevant Start, Reconnect or Repair action reachable. Explain
+unavailable host settings in place. Browser/headless use keeps the same groups
+and the controls available to its browser and connected host; a browser connection
+does not imply native access to the computer displaying it.
 
 ## Product naming
 

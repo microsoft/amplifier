@@ -36,9 +36,11 @@ not remaining disagreements.
 ordinary `view.update`. Widen the existing page selection. No extra host ID,
 scope token, router or native wire version is necessary. Startup links alone do
 not navigate an already mounted window: reuse existing navigation and draft
-handling rather than reload away an editor. Native-only preferences and offline
-recovery stay local. A future web-to-native pane link needs only the concrete
-interaction it serves, not a general bridge built in advance.
+handling rather than reload away an editor. Native-only preference operations and
+offline recovery stay local. The December 11 refinement replaces the separate
+native forms with the same shared Settings components, bundled for local use and
+calling explicit native operations. It removes the accessory interface rather
+than adding another preferences store or general command bridge.
 
 **Naming is not all copy-only.** At Unified `5b4b5258`, the cited Setup prose is
 ordinary text, but the Start-menu folder/shortcut and Apps-list name are compared

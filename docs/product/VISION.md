@@ -29,6 +29,10 @@ Updates has no separate workspace or sidebar section. Native menus, the menu bar
 or tray, and the workspace lead to that same Settings destination. Settings names
 the computer a change affects; local app preferences and recovery remain available
 when the service is unavailable.
+Settings has one navigation and content surface. Native preferences appear in
+their functional groups through the shared presentation, rather than a second
+form beside it. The native application retains platform operations and carries
+that presentation locally for startup and recovery without a running service.
 People manage their work, not separate native, web and service products.
 
 Computer access through Amplifier Reach and isolated work through Amplifier
