@@ -18,6 +18,10 @@ application and the local service that this installation owns.
    local service. If work would be interrupted, offer a clear choice to keep it
    running or quit and stop it. Never silently terminate active work or stop a
    remote or separately owned service. Maintenance must not undo deliberate Quit.
+   A failed service check or stop must not trap the person in the app. Offer an
+   explicit app-only exit that preserves unsent drafts, explains that local work
+   may still be running, and neither claims a stopped service nor repeats an
+   uncertain command. Keeping the app open remains available.
    An app-only maintenance relaunch is a different intent: it must not call the
    ordinary Quit-and-stop path or start a deliberately stopped service.
 4. **LC4 — Use the existing owner.** Start, Stop and Restart invoke the
@@ -62,8 +66,8 @@ application and the local service that this installation owns.
 
 Close a window during work, reopen it, then quit with work active. Exercise the
 same choices in remote-only mode and after a service failure. Work dying on window
-close, a misleading Quit, an unintended remote stop or replay on reconnect is a
-failure.
+close, a misleading Quit, an app that cannot be closed after service failure,
+an unintended remote stop or replay on reconnect is a failure.
 
 Also update with idle and active work, cancel an idle wait, and relaunch a native
 app while unchanged host work continues. Exercise background-only use, drafts,
