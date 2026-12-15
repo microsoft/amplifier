@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
     paths: ['site/**', 'scripts/build_site.py', 'tests/test_site.py', 'tests/site-detection.test.cjs', 'docs/product/**', 'assets/branding/**', '.github/workflows/consumer-site.yml']
+  schedule:
+    # Rebuild automatically every 6 hours so updates to amplifier-unified/docs/downloads.json publish without manual PRs.
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +27,7 @@ jobs:
           node-version: '22'
       - run: python3 -m unittest discover -s tests -p test_site.py
       - run: node --test tests/site-detection.test.cjs
-      - run: python3 scripts/build_site.py
+      - run: python3 scripts/build_site.py --check-urls
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/site
