@@ -16,3 +16,11 @@ test('Mac matches explicit architecture without guessing when unknown', () => {
   assert.equal(target('MacIntel', 'x64'), 'mac-x64');
   assert.equal(target('MacIntel', ''), null);
 });
+test('Universal Mac download is suggested cleanly including on Safari without architecture hints', () => {
+  assert.equal(target('MacIntel', '', { universalMac: true }), 'mac-universal');
+  assert.equal(target('macOS', '', { universalMac: true }), 'mac-universal');
+  assert.equal(target('macOS', 'arm', { universalMac: true }), 'mac-universal');
+  assert.equal(target('macOS', 'x86', { universalMac: true }), 'mac-universal');
+  assert.equal(target('Windows', '', { universalMac: true }), null);
+  assert.equal(target('iPhone', 'arm', { universalMac: true }), null);
+});

@@ -1,10 +1,12 @@
 // Detection suggests a download when platform and architecture are known; all choices stay visible below.
 (function () {
   "use strict";
-  function target(platform, architecture) {
+  function target(platform, architecture, options) {
     const p = String(platform || "").toLowerCase();
     const a = String(architecture || "").toLowerCase();
+    const universalMac = Boolean(options && options.universalMac);
     if (p === "macos" || p === "macintel") {
+      if (universalMac) return "mac-universal";
       if (a === "arm" || a === "arm64") return "mac-arm64";
       if (a === "x86" || a === "x64") return "mac-x64";
       return null; // Do not guess Apple silicon vs Intel when architecture is unavailable.
@@ -16,6 +18,7 @@
     return null; // Do not guess Ubuntu, Windows architecture, or a mobile device.
   }
   const LABELS = {
+    "mac-universal": "Download for Mac ↓",
     "mac-arm64": "Download for Mac (Apple silicon) ↓",
     "mac-x64": "Download for Mac (Intel) ↓",
     "windows-x64": "Download for Windows ↓",
@@ -35,7 +38,7 @@
         architecture = info.architecture;
       } catch (_) { /* The complete manual choices below remain usable. */ }
     }
-    const id = target(platform, architecture);
+    const id = target(platform, architecture, { universalMac: Boolean(document.getElementById("mac-universal")) });
     const source = id && document.getElementById(id);
     if (!source) return;
     const button = document.getElementById("suggested-download");

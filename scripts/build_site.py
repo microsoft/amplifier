@@ -116,19 +116,42 @@ def cards(rows):
         "ubuntu": "Desktop package (.deb). For WSL 2, use the shell installer below.",
     }
     for platform in ("mac", "windows", "ubuntu"):
+        platform_rows = [r for r in rows if r["platform"] == platform]
+        note = descriptions[platform]
         out.append(f'<article class="download-card"><h3>{titles[platform]}</h3>')
-        for row in (r for r in rows if r["platform"] == platform):
-            label = html.escape(row["label"])
-            if row["url"]:
-                preview = ' <span class="tag">Preview</span>' if row["preview"] else ""
-                out.append(
-                    f'<a id="{row["id"]}" class="download-link" href="{html.escape(row["url"], quote=True)}" '
-                    f'data-platform="{platform}" data-preview="{str(row["preview"]).lower()}">'
-                    f'<span>{label}{preview}</span><span aria-hidden="true">↓</span></a>'
-                )
-            else:
-                out.append(f'<p class="unavailable">{label}<span>Coming later</span></p>')
-        out.append(f'<p class="card-note">{descriptions[platform]}</p></article>')
+        if (
+            platform == "mac"
+            and len(platform_rows) == 2
+            and platform_rows[0]["url"]
+            and platform_rows[0]["url"] == platform_rows[1]["url"]
+        ):
+            universal_url = platform_rows[0]["url"]
+            all_preview = all(r["preview"] for r in platform_rows)
+            intel_preview = any(r["id"] == "mac-x64" and r["preview"] for r in platform_rows) and not all_preview
+            preview = ' <span class="tag">Preview</span>' if all_preview else ""
+            out.append(
+                f'<a id="mac-universal" class="download-link" href="{html.escape(universal_url, quote=True)}" '
+                f'data-platform="mac" data-preview="{str(all_preview).lower()}" data-universal="true">'
+                f'<span>Apple silicon &amp; Intel{preview}</span><span aria-hidden="true">↓</span></a>'
+            )
+            note = (
+                "Universal Mac app (.dmg) for Apple silicon &amp; Intel (preview). Requires macOS 26 or later."
+                if intel_preview
+                else "Universal Mac app (.dmg) for Apple silicon &amp; Intel. Requires macOS 26 or later."
+            )
+        else:
+            for row in platform_rows:
+                label = html.escape(row["label"])
+                if row["url"]:
+                    preview = ' <span class="tag">Preview</span>' if row["preview"] else ""
+                    out.append(
+                        f'<a id="{row["id"]}" class="download-link" href="{html.escape(row["url"], quote=True)}" '
+                        f'data-platform="{platform}" data-preview="{str(row["preview"]).lower()}">'
+                        f'<span>{label}{preview}</span><span aria-hidden="true">↓</span></a>'
+                    )
+                else:
+                    out.append(f'<p class="unavailable">{label}<span>Coming later</span></p>')
+        out.append(f'<p class="card-note">{note}</p></article>')
     return "\n".join(out)
 
 

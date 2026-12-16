@@ -92,6 +92,23 @@ class DownloadTests(unittest.TestCase):
         self.assertIn("Signed Mac app (.dmg)", rendered)
         self.assertTrue(script.endswith("/v1.2.3/install.sh"))
 
+    def test_merges_universal_mac_rows_when_both_architectures_share_one_dmg(self):
+        universal_url = "https://github.com/microsoft/amplifier-client-macos/releases/download/v0.1.30/Amplifier-macOS-thin.dmg"
+
+        def make_universal(data):
+            for row in data["downloads"]:
+                if row["platform"] == "mac":
+                    row["url"] = universal_url
+
+        rows, _ = site.parse_manifest(manifest(make_universal))
+        rendered = site.cards(rows)
+        self.assertIn('id="mac-universal"', rendered)
+        self.assertIn("Apple silicon &amp; Intel", rendered)
+        self.assertIn("Intel (preview)", rendered)
+        self.assertNotIn('id="mac-arm64"', rendered)
+        self.assertNotIn('id="mac-x64"', rendered)
+        self.assertEqual(rendered.count(universal_url), 1)
+
     def test_rejects_mutable_or_external_download(self):
         for bad_url in (
             "https://github.com/microsoft/amplifier-unified/releases/latest/download/setup-x64.exe",
