@@ -1697,7 +1697,7 @@ stages:
         agent: "foundation:zen-architect"
         provider_preferences:
           - provider: anthropic
-            model: claude-opus-4-*
+            model: claude-opus-*
           - provider: openai
             model: gpt-5.5
           - provider: azure
@@ -2371,7 +2371,7 @@ stages:
         mode: "ARCHITECT"
         provider_preferences:
           - provider: anthropic
-            model: claude-opus-4-*
+            model: claude-opus-*
           - provider: openai
             model: gpt-5.5
           - provider: azure
@@ -2778,7 +2778,7 @@ stages:
         mode: "ARCHITECT"
         provider_preferences:
           - provider: anthropic
-            model: claude-opus-4-*
+            model: claude-opus-*
           - provider: openai
             model: gpt-5.5
           - provider: azure
