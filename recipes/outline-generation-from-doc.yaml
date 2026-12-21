@@ -298,7 +298,7 @@ context:
   output_dir: "./outlines"               # Directory for final outline files
   
   # LLM configuration for regeneration (stored in outline metadata)
-  model: "claude-sonnet-4-20250514"
+  model: "claude-sonnet-*"
   max_response_tokens: 8000
   temperature: 0.2
 
